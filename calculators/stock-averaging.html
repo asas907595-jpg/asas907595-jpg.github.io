@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주식 물타기(평단가) 계산기 — 새 평균단가·손익분기점 | 계산키트</title>
+  <meta name="description" content="보유 수량·평단가와 추가 매수 수량·가격을 입력하면 물타기 후 새 평균단가, 손익분기점, 목표가 도달 시 실현 손익과 수익률을 계산합니다. 매도 비용까지 반영합니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/calculators/stock-averaging.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="계산키트">
+  <meta property="og:title" content="주식 물타기(평단가) &amp; 목표 수익률 계산기">
+  <meta property="og:description" content="추가 매수 후 평균단가와 본전 가격, 목표 수익률을 한 번에 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/stock-averaging.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/calc-stock.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="계산키트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 7.5h8M8 11.5h3M8 15.5h3M14.5 11.8v3.4M12.8 13.5h3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>계산키트 <small>GYESANKIT</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="bars" aria-hidden="true"><span></span></span> 메뉴
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../calculators/capital-gains-tax.html">양도세</a>
+        <a href="../calculators/brokerage-fee.html">중개보수</a>
+        <a href="../calculators/loan-interest.html">대출이자</a>
+        <a href="../calculators/stock-averaging.html" aria-current="page">평단가</a>
+        <a href="../calculators/salary-net.html">실수령액</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../index.html#calculators">주식·투자</a></li>
+          <li aria-current="page">평단가 계산기</li>
+        </ol>
+      </nav>
+      <h1>주식 물타기(평단가) &amp; 목표 수익률 계산기</h1>
+      <p>추가 매수 후 새 평균단가와 본전 가격, 목표가에 도달했을 때의 실현 손익을 계산합니다. 매도 비용까지 반영해 '진짜 본전'이 얼마인지 알려줍니다.</p>
+      <span class="updated">2026년 12월 · 매도 비용 참고 반영</span>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="calc-shell" aria-labelledby="calc-title">
+        <div class="calc-shell-head">
+          <h2 id="calc-title">내 보유 종목으로 계산하기</h2>
+          <p class="hint">수량과 단가는 숫자만 입력하세요. 소수점 단가도 입력할 수 있습니다.</p>
+        </div>
+        <div class="calc-body">
+          <form id="st-form" class="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="st-qty">현재 보유 수량</label>
+                <div class="input-wrap">
+                  <input class="input" id="st-qty" name="qty" type="text" inputmode="numeric" data-money placeholder="예: 100" autocomplete="off">
+                  <span class="unit">주</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="st-avg">현재 평균 매수단가</label>
+                <div class="input-wrap">
+                  <input class="input" id="st-avg" name="avg" type="text" inputmode="decimal" data-money placeholder="예: 92,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="st-add-qty">추가 매수 수량</label>
+                <div class="input-wrap">
+                  <input class="input" id="st-add-qty" name="addQty" type="text" inputmode="numeric" data-money placeholder="예: 50" autocomplete="off">
+                  <span class="unit">주</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="st-add-price">추가 매수 가격</label>
+                <div class="input-wrap">
+                  <input class="input" id="st-add-price" name="addPrice" type="text" inputmode="decimal" data-money placeholder="예: 80,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label for="st-fee">매도 비용 (거래세·수수료)</label>
+                <p class="help">2026년 국내 주식은 거래세·농특세·수수료를 합쳐 통상 0.2~0.25%입니다. 모르면 0.2%로 두세요.</p>
+                <div class="input-wrap">
+                  <input class="input" id="st-fee" name="fee" type="number" min="0" max="10" step="0.01" value="0.2" inputmode="decimal">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label id="st-goal-label">목표 설정 방식</label>
+                <div class="segmented" role="radiogroup" aria-labelledby="st-goal-label">
+                  <label>
+                    <input type="radio" name="st-goal-mode" value="price" checked>
+                    <span>목표 매도가로 계산</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="st-goal-mode" value="rate">
+                    <span>목표 수익률로 계산</span>
+                  </label>
+                </div>
+              </div>
+              <div class="field span-2" id="st-target-field">
+                <label for="st-target">목표 매도가</label>
+                <div class="input-wrap">
+                  <input class="input" id="st-target" name="target" type="text" inputmode="decimal" data-money placeholder="예: 95,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field span-2" id="st-rate-field" hidden>
+                <label for="st-target-rate">목표 수익률</label>
+                <p class="help">매도 비용을 뺀 순수익 기준입니다.</p>
+                <div class="input-wrap">
+                  <input class="input" id="st-target-rate" name="targetRate" type="number" step="0.1" value="10" inputmode="decimal">
+                  <span class="unit">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">계산하기</button>
+              <button class="btn" type="reset">초기화</button>
+              <button class="btn" type="button" data-copy-link>결과 링크 복사</button>
+              <p class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="calc-result-wrap" aria-live="polite">
+            <div class="result-head">
+              <h3>물타기 후 새 평균단가</h3>
+              <span class="stamp">매도 비용 반영</span>
+            </div>
+            <div class="big-result" id="st-result-box">
+              <p class="label">새 평균단가</p>
+              <p class="value"><span id="st-total">—</span> <small>원</small></p>
+              <p class="sub" id="st-total-sub">추가 매수 수량과 가격을 입력하면 새 평균단가가 계산됩니다.</p>
+            </div>
+            <ul class="pill-row">
+              <li><span class="pill neutral" id="st-badge">입력 대기</span></li>
+            </ul>
+            <ul class="result-list">
+              <li><span class="k">총 보유 수량</span><span class="v" id="st-qty-total">—</span></li>
+              <li><span class="k">총 투자금</span><span class="v" id="st-cost">—</span></li>
+              <li><span class="k">손익분기 매도가 (비용 포함)</span><span class="v" id="st-breakeven">—</span></li>
+              <li><span class="k">목표 매도가</span><span class="v" id="st-target-price">—</span></li>
+              <li><span class="k">목표 도달 시 평가손익</span><span class="v" id="st-profit">—</span></li>
+              <li class="is-sub"><span class="k">목표 도달 시 수익률</span><span class="v" id="st-return">—</span></li>
+            </ul>
+            <div class="result-note" id="st-note"></div>
+            <p class="result-note text-muted" id="st-summary"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <article class="prose">
+        <h2>수익률별 시나리오</h2>
+        <p>아래 표는 새 평균단가를 기준으로 매도 비용을 뺀 뒤, 본전과 +5%·+10%·+20%·+30% 수익 구간의 주당 가격과 실현 손익을 보여줍니다. '얼마에 팔아야 본전인가'를 먼저 확인하는 것이 물타기의 출발점입니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>입력 조건 기준 · 매도 비용 차감 후</caption>
+            <thead>
+              <tr><th scope="col">구간</th><th scope="col">필요 매도가</th><th scope="col">실현 손익</th><th scope="col">수익률</th></tr>
+            </thead>
+            <tbody id="st-scenario-body">
+              <tr><td colspan="4" style="text-align:center;color:#8b95a5">조건을 입력하면 시나리오가 표시됩니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>평균단가와 손익분기점 계산법</h2>
+        <p>
+          새 평균단가는 <strong>(기존 수량 × 기존 평단 + 추가 수량 × 추가 매수가) ÷ 총 수량</strong>입니다. 여기에 매도 비용이 붙으면 '본전 가격'은 평균단가보다 조금 높아집니다. 매도 금액의 0.2%를 비용으로 내야 한다면, 본전 가격은 평균단가 ÷ (1 − 0.002)가 됩니다. 10만 원짜리 주식이라면 약 10만 200원에 팔아야 실제로 본전입니다.
+        </p>
+        <div class="notice warn">
+          <span class="ico" aria-hidden="true">⚠️</span>
+          <div>
+            <p>물타기는 <strong>손실을 확정하지 않기 위해 투자금을 더 넣는 행위</strong>입니다. 평단이 낮아지는 것처럼 보이지만 총 투자금과 총 위험도 함께 커집니다. 주가가 더 떨어지면 손실 금액은 오히려 커질 수 있습니다. 계산 결과는 매수 결정의 근거가 아니라, 감당 가능한 금액인지 확인하는 도구로 쓰세요.</p>
+          </div>
+        </div>
+
+        <h2>물타기 전에 확인할 다섯 가지</h2>
+        <ul class="checklist">
+          <li><strong>하락 이유가 일시적인가</strong> — 시장 전체 조정인지, 실적·구조적 문제인지 구분해야 합니다. 악재가 해소되지 않은 종목의 물타기는 위험합니다.</li>
+          <li><strong>총 투자금의 상한을 정했는가</strong> — 종목당·전체 포트폴리오 비중을 미리 정하고, 그 한도 안에서만 추가 매수하세요.</li>
+          <li><strong>분할로 접근하는가</strong> — 한 번에 전액 넣기보다 가격대를 나눠 2~3회로 나누면 판단 착오의 충격을 줄일 수 있습니다.</li>
+          <li><strong>기회비용을 계산했는가</strong> — 같은 돈을 다른 종목이나 예금·채권에 둘 때의 기대수익과 비교해 보세요.</li>
+          <li><strong>손절 기준을 정했는가</strong> — '몇 % 하락하면 정리한다'는 규칙을 미리 정해 두면 감정적 판단을 줄일 수 있습니다.</li>
+        </ul>
+
+        <h2>국내 주식 매도 비용은 얼마인가요</h2>
+        <p>
+          매도할 때는 증권거래세와 농어촌특별세, 증권사 수수료가 빠집니다. 2026년 1월부터 증권거래세율이 0.05%p 올라 코스피는 거래세 0.05%에 농어촌특별세 0.15%를 더해 0.20%, 코스닥은 농특세 없이 거래세 0.20%가 적용됩니다. 여기에 증권사 수수료(온라인 기준 0.01~0.015%)가 더해지고, 최소 수수료가 있는 경우도 있습니다. 정확한 비율은 증권사 앱의 '매도 예상 금액'에서 확인하는 것이 가장 안전합니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>2026년 국내 주식 매도 비용 참고 (개인 기준)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">증권거래세</th><th scope="col">농어촌특별세</th><th scope="col">합계(수수료 제외)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>코스피</td><td>0.05%</td><td>0.15%</td><td>0.20%</td></tr>
+              <tr><td>코스닥</td><td>0.20%</td><td>없음</td><td>0.20%</td></tr>
+              <tr><td>코넥스</td><td>0.10%</td><td>없음</td><td>0.10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">2026년 1월 2일 결제분부터 적용되는 세율입니다(2025년 12월 29일 체결분부터). 계산기의 기본값 0.2%는 코스피·코스닥 거래세 수준을 가정한 값이며, 증권사 수수료까지 반영하려면 0.21~0.25%로 올려 입력하세요.</p>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>평단가가 낮아지면 무조건 유리한가요?</summary>
+            <div>
+              <p>아니요. 평단가가 낮아지는 것은 같은 가격에서 손익분기점이 가까워진다는 뜻일 뿐, 총 투자금과 손실 위험은 커집니다. 예를 들어 10만 원에 100주를 보유하다 8만 원에 100주를 더 사면 평단은 9만 원이 되지만, 투자금은 1,000만 원에서 1,800만 원으로 늘어납니다. 주가가 7만 원으로 더 떨어지면 손실은 300만 원에서 400만 원으로 커집니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>손익분기점은 왜 평단가보다 높나요?</summary>
+            <div>
+              <p>매도할 때 거래세·수수료가 빠지기 때문입니다. 매도 금액에서 비용을 뺀 금액이 총 투자금과 같아져야 본전이므로, 본전 가격 = 평단가 ÷ (1 − 비용률)이 됩니다. 계산기는 이 값을 '손익분기 매도가'로 보여줍니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>목표 수익률로 계산하면 어떻게 되나요?</summary>
+            <div>
+              <p>본전 가격에서 목표 수익률만큼 더한 가격을 목표 매도가로 잡습니다. 예를 들어 본전 가격이 9만 20원이고 목표가 +10%라면 9만 9,022원이 필요 매도가가 됩니다. 매도 비용을 뺀 순수익 기준입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>해외 주식에도 쓸 수 있나요?</summary>
+            <div>
+              <p>평단가 계산 자체는 동일하게 쓸 수 있습니다. 다만 해외 주식은 양도소득세(연 250만 원 기본공제, 22% 세율)와 환전 수수료가 별도로 발생하고, 매도 비용 구조가 다릅니다. 매도 비용 칸에 해당 국가·증권사의 수수료율을 직접 넣어 계산하세요.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <p><strong>투자 자금이 대출이라면 먼저 상환 계획을 확인하세요.</strong><br>레버리지 없이 감당 가능한 금액인지 계산해 보는 것이 먼저입니다.</p>
+          <a class="btn btn-primary" href="../calculators/loan-interest.html">대출 이자 계산하기</a>
+        </div>
+
+        <div class="notice plain">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <p><strong>자료 기준</strong> — 평균단가·손익분기 산식과 2026년 국내 주식 매도 비용(증권거래세·농어촌특별세)을 참고해 2026년 12월 13일에 작성했습니다. 본 계산기는 투자 권유를 하지 않으며, 투자 판단과 결과는 투자자 본인에게 있습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">함께 보면 좋은 계산기</h2>
+        <div class="grid grid-3">
+          <a class="calc-card" href="../calculators/loan-interest.html">
+            <span class="icon" aria-hidden="true">🏦</span>
+            <h3>대출 이자 비교 계산기</h3>
+            <p>투자 자금의 실제 비용을 확인하세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/salary-net.html">
+            <span class="icon" aria-hidden="true">💼</span>
+            <h3>연봉 실수령액 계산기</h3>
+            <p>매달 투자에 쓸 수 있는 여유 자금을 파악하세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/capital-gains-tax.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <h3>양도소득세 계산기</h3>
+            <p>부동산 매도 전 예상 세금을 확인하세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>계산키트</h3>
+          <p>부동산·세금·대출·급여 계산을 한곳에 모은 무료 계산기 허브입니다. 모든 계산은 브라우저에서만 이루어지고 입력값은 서버로 전송되지 않습니다.</p>
+          <p style="color:#8fa6c4">기준일 2026년 12월</p>
+        </div>
+        <div>
+          <h3>계산기</h3>
+          <ul class="footer-links">
+            <li><a href="../calculators/capital-gains-tax.html">양도소득세</a></li>
+            <li><a href="../calculators/brokerage-fee.html">중개보수(복비)</a></li>
+            <li><a href="../calculators/loan-interest.html">대출 이자</a></li>
+            <li><a href="../calculators/stock-averaging.html">주식 평단가</a></li>
+            <li><a href="../calculators/salary-net.html">연봉 실수령액</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>사이트</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>알림</h3>
+          <p>계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 신고·계약 전에는 관계 기관과 전문가의 확인을 받으세요.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        계산키트는 세무·법률 대리 서비스를 제공하지 않습니다. 본 사이트의 계산 결과와 콘텐츠를 근거로 한 의사를 결정할 때 발생할 수 있는 손해에 대해 사이트 운영자는 책임을 지지 않으며, 최종 판단과 신고 의무는 이용자에게 있습니다.
+      </p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
+        <span>문의: asas907595@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

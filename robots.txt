@@ -1,0 +1,14 @@
+# 계산키트 (GyesanKit) robots.txt
+# 검색엔진 전체 허용. 광고 크롤러(Mediapartners-Google)도 차단하지 않습니다.
+
+User-agent: *
+Allow: /
+
+# AdSense 광고 크롤러 — 광고 게재를 위해 반드시 허용
+User-agent: Mediapartners-Google
+Allow: /
+
+# 수집을 원하지 않는 경로가 생기면 아래처럼 추가하세요.
+# Disallow: /private/
+
+Sitemap: https://asas907595-jpg.github.io/sitemap.xml

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>부동산 중개보수(복비) 계산기 — 2026년 상한요율·한도액 적용 | 계산키트</title>
+  <meta name="description" content="매매·전세·월세, 주택·오피스텔·상가별 법정 중개보수 상한요율과 한도액을 적용해 최대 복비와 협의 금액을 계산합니다. 월세 환산과 부가세 포함 금액도 확인하세요.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/calculators/brokerage-fee.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="계산키트">
+  <meta property="og:title" content="부동산 중개보수(복비) 계산기">
+  <meta property="og:description" content="2026년 상한요율표로 최대 중개보수와 협의 금액을 한 번에 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/brokerage-fee.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/calc-brokerage.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="계산키트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 7.5h8M8 11.5h3M8 15.5h3M14.5 11.8v3.4M12.8 13.5h3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>계산키트 <small>GYESANKIT</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="bars" aria-hidden="true"><span></span></span> 메뉴
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../calculators/capital-gains-tax.html">양도세</a>
+        <a href="../calculators/brokerage-fee.html" aria-current="page">중개보수</a>
+        <a href="../calculators/loan-interest.html">대출이자</a>
+        <a href="../calculators/stock-averaging.html">평단가</a>
+        <a href="../calculators/salary-net.html">실수령액</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../index.html#calculators">부동산·세금</a></li>
+          <li aria-current="page">중개보수 계산기</li>
+        </ol>
+      </nav>
+      <h1>부동산 중개보수(복비) 계산기</h1>
+      <p>매매·전세·월세, 주택·오피스텔·상가별 법정 상한요율과 한도액을 적용해 최대 중개보수를 계산합니다. 협의 비율별 금액과 부가세 포함 총액도 함께 보여줍니다.</p>
+      <span class="updated">2026년 12월 기준 · 공인중개사법 시행규칙 제20조</span>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="calc-shell" aria-labelledby="calc-title">
+        <div class="calc-shell-head">
+          <h2 id="calc-title">내 조건으로 계산하기</h2>
+          <p class="hint">중개보수는 상한일 뿐, 이 범위 안에서 협의해 정합니다.</p>
+        </div>
+        <div class="calc-body">
+          <form id="bf-form" class="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="bf-type">거래 유형</label>
+                <select class="input" id="bf-type" name="type">
+                  <option value="sale">매매</option>
+                  <option value="lease">전세</option>
+                  <option value="monthly">월세</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bf-property">중개대상물</label>
+                <select class="input" id="bf-property" name="property">
+                  <option value="house">주택 (아파트·빌라·단독)</option>
+                  <option value="officetel">오피스텔 (전용 85㎡ 이하·시설 요건)</option>
+                  <option value="store">상가·토지 등 주택 외</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="bf-amount" id="bf-amount-label">매매가액</label>
+                <p class="help">만원 단위가 아니라 원 단위로 입력하세요.</p>
+                <div class="input-wrap">
+                  <input class="input" id="bf-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 800,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field" id="bf-monthly-field" hidden>
+                <label for="bf-monthly">월세</label>
+                <p class="help">보증금과 월세를 함께 입력하면 환산 거래금액을 계산합니다.</p>
+                <div class="input-wrap">
+                  <input class="input" id="bf-monthly" name="monthly" type="text" inputmode="numeric" data-money placeholder="예: 1,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="bf-vat">
+                  <input type="checkbox" id="bf-vat" name="vat">
+                  <span><strong>부가세 포함</strong> (중개사가 일반과세자인 경우 10% 별도 부과)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">계산하기</button>
+              <button class="btn" type="reset">초기화</button>
+              <button class="btn" type="button" data-copy-link>결과 링크 복사</button>
+              <p class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="calc-result-wrap" aria-live="polite">
+            <div class="result-head">
+              <h3>최대 중개보수 (한쪽 당사자 기준)</h3>
+              <span class="stamp">2026년 상한요율</span>
+            </div>
+            <div class="big-result" id="bf-result-box">
+              <p class="label">법정 상한 기준 중개보수</p>
+              <p class="value"><span id="bf-total">—</span> <small>원</small></p>
+              <p class="sub" id="bf-total-sub">거래 금액을 입력하면 최대 중개보수가 계산됩니다.</p>
+            </div>
+            <ul class="pill-row">
+              <li><span class="pill neutral" id="bf-badge">입력 대기</span></li>
+            </ul>
+            <ul class="result-list">
+              <li><span class="k">적용 상한요율</span><span class="v" id="bf-rate">—</span></li>
+              <li><span class="k">한도액</span><span class="v" id="bf-cap">—</span></li>
+              <li><span class="k">환산 거래금액</span><span class="v" id="bf-converted">—</span></li>
+              <li><span class="k">중개보수 (부가세 별도)</span><span class="v" id="bf-fee">—</span></li>
+              <li><span class="k">부가세 10%</span><span class="v" id="bf-vat-amount">—</span></li>
+              <li><span class="k">적용 기준</span><span class="v" id="bf-basis">—</span></li>
+            </ul>
+            <div class="result-note" id="bf-note"></div>
+            <p class="result-note text-muted" id="bf-summary"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <article class="prose">
+        <h2>협의 금액별 비교</h2>
+        <p>아래 표는 위에서 입력한 조건의 중개보수를 <strong>상한요율 그대로</strong>, 90%, 80%, 반값(50%)으로 협의했을 때를 비교한 것입니다. 중개보수는 법이 정한 <em>상한</em>이고, 실제 금액은 중개의뢰인과 개업공인중개사가 협의해 정합니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>입력 조건 기준 · 부가세는 체크한 경우에만 반영</caption>
+            <thead>
+              <tr><th scope="col">협의 비율</th><th scope="col">중개보수</th><th scope="col">부가세</th><th scope="col">합계</th></tr>
+            </thead>
+            <tbody id="bf-compare-body">
+              <tr><td colspan="4" style="text-align:center;color:#8b95a5">금액을 입력하면 비교표가 표시됩니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2026년 주택 중개보수 상한요율표</h2>
+        <p>주택(아파트·연립·다세대·단독 등)의 중개보수는 공인중개사법 시행규칙 별표 1이 정한 범위 안에서 시·도 조례로 정합니다. 아래 표는 시행규칙 별표 1의 상한이며, 한쪽 당사자(매도인 또는 매수인, 임대인 또는 임차인)가 부담하는 금액입니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>주택 매매·교환 상한요율</caption>
+            <thead>
+              <tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5천만 원 미만</td><td>0.6%</td><td>25만 원</td></tr>
+              <tr><td>5천만 원 이상 ~ 2억 원 미만</td><td>0.5%</td><td>80만 원</td></tr>
+              <tr><td>2억 원 이상 ~ 9억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+              <tr><td>9억 원 이상 ~ 12억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+              <tr><td>12억 원 이상 ~ 15억 원 미만</td><td>0.6%</td><td>없음</td></tr>
+              <tr><td>15억 원 이상</td><td>0.7%</td><td>없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>주택 임대차(전세·월세) 상한요율</caption>
+            <thead>
+              <tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5천만 원 미만</td><td>0.5%</td><td>20만 원</td></tr>
+              <tr><td>5천만 원 이상 ~ 1억 원 미만</td><td>0.4%</td><td>30만 원</td></tr>
+              <tr><td>1억 원 이상 ~ 6억 원 미만</td><td>0.3%</td><td>없음</td></tr>
+              <tr><td>6억 원 이상 ~ 12억 원 미만</td><td>0.4%</td><td>없음</td></tr>
+              <tr><td>12억 원 이상 ~ 15억 원 미만</td><td>0.5%</td><td>없음</td></tr>
+              <tr><td>15억 원 이상</td><td>0.6%</td><td>없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          한도액이 있는 구간은 <strong>거래금액 × 상한요율</strong>과 <strong>한도액</strong> 중 작은 금액이 상한입니다. 예를 들어 매매 1억 8천만 원에 0.5%를 곱하면 90만 원이지만 한도액 80만 원이 적용됩니다.
+        </p>
+
+        <h2>월세는 '환산보증금'으로 계산합니다</h2>
+        <p>
+          월세 계약은 거래금액이 하나로 정해져 있지 않아, 법에서 정한 방식으로 환산합니다. <strong>보증금 + (월세 × 100)</strong>이 원칙이고, 이렇게 계산한 금액이 5천만 원 미만이면 <strong>보증금 + (월세 × 70)</strong>으로 다시 계산합니다. 계산기는 이 규정을 그대로 적용해 환산 거래금액을 먼저 구한 뒤 상한요율을 적용합니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>월세 환산 예시</caption>
+            <thead>
+              <tr><th scope="col">보증금 · 월세</th><th scope="col">환산 거래금액</th><th scope="col">적용 요율</th><th scope="col">한쪽 상한</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>3,000만 원 · 월 30만 원</td><td>6,000만 원</td><td>0.4% (한도 30만)</td><td>24만 원</td></tr>
+              <tr><td>500만 원 · 월 40만 원</td><td>3,300만 원 (×70 적용)</td><td>0.5% (한도 20만)</td><td>16만 5천 원</td></tr>
+              <tr><td>2억 원 · 월 100만 원</td><td>3억 원</td><td>0.3%</td><td>90만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>오피스텔과 상가는 기준이 다릅니다</h2>
+        <p>
+          주택이 아닌 중개대상물은 시행규칙 제20조 제4항을 따릅니다. 전용면적 85㎡ 이하이면서 상·하수도가 갖춰진 전용입식 부엌, 전용수세식 화장실, 목욕시설을 모두 갖춘 <strong>오피스텔</strong>은 별표 2의 상한요율(매매·교환 0.5%, 임대차 0.4%) 이내에서 협의합니다. 이런 요건을 갖추지 못한 오피스텔과 상가·토지 등은 <strong>거래금액의 0.9% 이내</strong>에서 협의해 정하며 한도액은 없습니다.
+        </p>
+
+        <h2>복비, 이렇게 확인하세요</h2>
+        <ul class="checklist">
+          <li><strong>상한요율과 실제 요율을 구분하세요.</strong> 중개사무소에 게시된 요율표에 실제 받고자 하는 상한요율이 적혀 있어야 합니다. 법정 상한을 넘겨 받는 것은 금지행위입니다.</li>
+          <li><strong>양쪽이 각각 부담합니다.</strong> 매도인·매수인(임대인·임차인)이 자기 몫을 냅니다. 한쪽이 전액 부담하기로 했다면 계약서에 명시하세요.</li>
+          <li><strong>부가세는 별도입니다.</strong> 중개사가 일반과세자면 10% 부가세가 붙고, 간이과세자면 없습니다. 견적을 받을 때 '부가세 포함인지'를 확인하세요.</li>
+          <li><strong>현금영수증·세금계산서를 받으세요.</strong> 중개보수를 현금으로 냈다면 현금영수증 발급을 요청할 수 있고, 연말정산 때 공제 자료로 쓸 수 있습니다.</li>
+          <li><strong>실비는 따로입니다.</strong> 권리관계 확인이나 계약금 반환 보장에 든 실비는 보수와 별도로 청구될 수 있으며, 영수증 첨부가 필요합니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>전세 3억 원이면 복비가 얼마인가요?</summary>
+            <div>
+              <p>주택 임대차 1억~6억 원 구간은 상한요율 0.3%라서 3억 × 0.3% = <strong>90만 원</strong>이 한쪽 당사자의 상한입니다. 부가세를 포함하면 99만 원입니다. 실제로는 이 범위 안에서 협의하며, 90만 원을 다 내야 하는 것은 아닙니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>중개보수를 깎을 수 있나요?</summary>
+            <div>
+              <p>네. 상한요율은 말 그대로 상한이고, 법은 "중개의뢰인과 개업공인중개사가 서로 협의하여 결정한다"고 정하고 있습니다. 계약 전에 금액을 먼저 정하고, 여러 곳에 견적을 비교하면 협의에 도움이 됩니다. 다만 상한을 넘겨 받는 것은 법 위반입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>월세인데 보증금이 없으면 어떻게 계산하나요?</summary>
+            <div>
+              <p>보증금 0원으로 두고 월세 × 100을 거래금액으로 봅니다. 그 금액이 5천만 원 미만이면 월세 × 70으로 다시 계산합니다. 예를 들어 월세 40만 원이면 4,000만 원(×100)이 5천만 원 미만이므로 2,800만 원(×70)이 거래금액이 됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>중개보수를 신용카드로 내도 되나요?</summary>
+            <div>
+              <p>가능합니다. 중개보수는 카드 결제가 가능하며, 카드 결제 시에도 부가세가 포함됩니다. 현금으로 낸 경우에는 현금영수증을 발급받아 두면 소득공제·비용 증빙으로 활용할 수 있습니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <p><strong>집을 팔 계획이라면 양도세도 함께 확인하세요.</strong><br>복비와 세금을 합쳐야 실제 손에 남는 돈이 보입니다.</p>
+          <a class="btn btn-primary" href="../calculators/capital-gains-tax.html">양도소득세 계산하기</a>
+        </div>
+
+        <div class="notice plain">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <p><strong>자료 기준</strong> — 공인중개사법 제32조, 같은 법 시행규칙 제20조 및 별표 1·2(2026년 8월 28일 시행 개정 반영), 국토교통부 부동산거래 전자계약시스템 요율 안내를 참고해 2026년 12월 13일에 작성했습니다. 시·도 조례에 따라 실제 요율한도가 달라질 수 있습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">함께 보면 좋은 계산기</h2>
+        <div class="grid grid-3">
+          <a class="calc-card" href="../calculators/capital-gains-tax.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <h3>양도소득세 계산기</h3>
+            <p>매도 후 예상 세금을 미리 확인하세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/loan-interest.html">
+            <span class="icon" aria-hidden="true">🏦</span>
+            <h3>대출 이자 비교 계산기</h3>
+            <p>전세자금·주담대 이자를 상환방식별로 비교합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/salary-net.html">
+            <span class="icon" aria-hidden="true">💼</span>
+            <h3>연봉 실수령액 계산기</h3>
+            <p>월 현금 흐름을 파악할 때 함께 보세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>계산키트</h3>
+          <p>부동산·세금·대출·급여 계산을 한곳에 모은 무료 계산기 허브입니다. 모든 계산은 브라우저에서만 이루어지고 입력값은 서버로 전송되지 않습니다.</p>
+          <p style="color:#8fa6c4">기준일 2026년 12월</p>
+        </div>
+        <div>
+          <h3>계산기</h3>
+          <ul class="footer-links">
+            <li><a href="../calculators/capital-gains-tax.html">양도소득세</a></li>
+            <li><a href="../calculators/brokerage-fee.html">중개보수(복비)</a></li>
+            <li><a href="../calculators/loan-interest.html">대출 이자</a></li>
+            <li><a href="../calculators/stock-averaging.html">주식 평단가</a></li>
+            <li><a href="../calculators/salary-net.html">연봉 실수령액</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>사이트</h3>
+          <ul class="footer-links">
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>알림</h3>
+          <p>계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 신고·계약 전에는 관계 기관과 전문가의 확인을 받으세요.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        계산키트는 세무·법률 대리 서비스를 제공하지 않습니다. 본 사이트의 계산 결과와 콘텐츠를 근거로 한 의사를 결정할 때 발생할 수 있는 손해에 대해 사이트 운영자는 책임을 지지 않으며, 최종 판단과 신고 의무는 이용자에게 있습니다.
+      </p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
+        <span>문의: asas907595@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
