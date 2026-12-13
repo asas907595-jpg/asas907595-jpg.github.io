@@ -47,7 +47,7 @@ asas907595-jpg.github.io/
 ├── css/
 │   └── style.css                     공통 스타일 (모바일 우선 반응형)
 ├── js/
-│   ├── common.js                     네비 토글·숫자 포맷·콤마 입력·링크 복사·토스트
+│   ├── common.js                     네비 토글·숫자 포맷·콤마 입력·한글 금액 보조 표시·빠른 금액 버튼·링크 복사·토스트
 │   ├── calc-capital-gains.js         양도세 계산 로직 (CalcCGT.compute)
 │   ├── calc-brokerage.js             중개보수 계산 로직 (CalcBrokerage.compute)
 │   ├── calc-loan.js                  대출 계산 로직 (CalcLoan.compute)
@@ -60,10 +60,13 @@ asas907595-jpg.github.io/
 │   └── calc-gift.js                  증여세 계산 로직 (CalcGift.compute)
 ├── assets/
 │   └── favicon.svg
+├── og-image.png                      소셜 공유 이미지 (1200x630, og:image)
 ├── scripts/
 │   ├── verify_site.py                구조·링크·메타·계산 로직 검증 스크립트
+│   ├── make_og_image.py              og-image.png 생성 스크립트 (PIL)
 │   ├── test_calculators.js           계산 로직 단위 테스트 (dukpy/JS 엔진에서 실행)
 │   ├── test_dom.js                   화면 배선(DOM) 테스트
+│   ├── test_ui.js                    금액 보조 표시·빠른 버튼·기본값 테스트
 │   └── dom_stub.js                   DOM 테스트용 최소 스텁
 ├── sitemap.xml
 ├── robots.txt
@@ -137,7 +140,7 @@ grep -rl "asas907595-jpg.github.io" . --exclude-dir=.git | xargs sed -i 's/asas9
 | canonical, og:url | 모든 HTML의 `<head>` |
 | sitemap.xml의 `<loc>` | `sitemap.xml` |
 | robots.txt의 `Sitemap:` | `robots.txt` |
-| 문의 이메일 (현재 `asas907595@gmail.com`) | HTML 전체, about/contact/privacy, footer |
+| 문의 이메일 (현재 `asas907593@gmail.com`) | HTML 전체, about/contact/privacy, footer |
 
 - **문의 이메일**은 실제로 수신 가능한 주소로 바꿔야 합니다. AdSense 심사에서 연락 수단이 확인됩니다.
 - 도메인 없이 `*.pages.dev` 주소만 쓸 경우 canonical을 해당 주소로 바꾸거나, 중복 색인 방지를 위해 canonical 태그를 제거하세요.
@@ -152,7 +155,7 @@ grep -rl "asas907595-jpg.github.io" . --exclude-dir=.git | xargs sed -i 's/asas9
 4. **AdSense 가입** — adsense.google.com에서 사이트 URL 등록. 심사는 보통 며칠~2주 걸립니다.
 5. **소유권 확인 코드 삽입** — AdSense가 주는 `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>`를 모든 페이지 `<head>`에 넣습니다. 또는 `ads.txt` 방식으로 확인.
 6. **ads.txt 활성화** — 게시자 ID를 확인해 `ads.txt`의 주석을 풀고 `pub-0000000000000000`을 실제 ID로 교체합니다.
-7. **광고 단위 삽입** — 각 페이지의 `<div class="ad-slot …">…</div>`를 아래 형태로 교체합니다.
+7. **광고 단위 삽입** — 빈 광고 자리 표시(`.ad-slot`)는 모두 제거했습니다. 광고를 넣을 위치(예: 계산기 패널 아래, 본문 중간)에 아래 형태로 직접 넣습니다.
 
 ```html
 <!-- 광고 영역 예시: data-ad-slot 값은 AdSense에서 생성한 광고 단위 ID -->
@@ -229,13 +232,18 @@ python3 scripts/verify_site.py --run-js
 ```
 
 검증 항목:
-- 필수 파일 존재 여부
+- 필수 파일 존재 여부(og-image.png 포함)·og-image 크기(1200x630)
 - HTML의 title·description·canonical·h1·lang·viewport
 - 모든 내부 링크·이미지·스크립트 경로가 실제 파일로 연결되는지
 - 중복 id, JS가 참조하는 id가 HTML에 존재하는지
 - JSON-LD 파싱
+- og:image·twitter:image·twitter:card 전 페이지 적용, 문의 메일 오타 0건
+- 금액·숫자 입력칸의 `inputmode` 누락 0건, 빈 광고 자리 표시 0건, AdSense 스크립트 유지
+- 계산기 페이지의 예시 기본값(data-default) 존재 여부
 - 계산 로직 기대값 대조(양도세·중개보수·대출·평단가·실수령액·퇴직금·청약가점·취득세·전월세 전환율·증여세)
 - 화면 배선(DOM) 테스트: 각 계산기 페이지의 요소 id와 render() 연결 확인
+- 입력 편의 테스트: 한글 금액 보조 표시, 빠른 금액 버튼, 예시 기본값이 첫 화면에 적용되는지
+- 첫 화면 테스트: 페이지를 처음 열었을 때 바로 계산 결과(숫자)가 표시되는지
 - 빈 입력·0원·음수·매우 큰 값에서 NaN이 나오지 않는지
 
 ---
@@ -244,4 +252,12 @@ python3 scripts/verify_site.py --run-js
 
 - 콘텐츠와 계산 로직은 사이트 운영자에게 있습니다. 법령·고시 원문은 해당 기관의 이용 조건을 따릅니다.
 - 모든 계산 결과는 **참고용**이며 세무·법률·투자 자문이 아닙니다. 실제 신고·계약 전 공식 창구 확인이 필요합니다.
-- 광고 코드(AdSense) 삽입 전에는 빈 광고 영역이 그대로 노출됩니다. 승인 전에는 `.ad-slot` div를 삭제하거나 그대로 두어도 심사에는 지장이 없습니다.
+- 광고 코드(AdSense) 삽입 전에는 광고가 뜨지 않습니다. 빈 회색 박스로 보이던 `.ad-slot` placeholder는 제거했고, `<head>`의 AdSense 스크립트는 그대로 유지되어 있습니다.
+
+## 9. 소셜 공유 이미지
+
+`og-image.png`(1200x630)는 `scripts/make_og_image.py`로 다시 만들 수 있습니다. 모든 페이지 `<head>`의 `og:image`·`twitter:image`가 이 파일을 가리킵니다(404.html 제외).
+
+```bash
+python3 scripts/make_og_image.py   # Pillow 필요
+```

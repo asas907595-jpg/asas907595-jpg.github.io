@@ -16,8 +16,15 @@
   <meta property="og:description" content="보증금을 월세로 바꿀 때의 적정 월세와 법정 상한을 한 번에 계산합니다.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/jeonse-monthly-rent.html">
   <meta property="og:locale" content="ko_KR">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/common.js" defer></script>
+  <meta property="og:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <link rel="stylesheet" href="../css/style.css?v=20261213">
+  <script src="../js/common.js?v=20261213" defer></script>
   <script src="../js/calc-jeonse.js?v=20261213" defer></script>
   <script type="application/ld+json">
   {
@@ -135,7 +142,7 @@
                 <label for="jr-base">한국은행 기준금리 (연 %)</label>
                 <p class="help">2026년 11월 26일 결정 기준 3.25%입니다.</p>
                 <div class="input-wrap">
-                  <input class="input" id="jr-base" name="baseRate" type="number" step="0.01" min="0" max="10" value="3.25">
+                  <input class="input" id="jr-base" name="baseRate" type="number" step="0.01" min="0" max="10" value="3.25" inputmode="decimal">
                   <span class="unit">%</span>
                 </div>
               </div>
@@ -143,7 +150,7 @@
                 <label for="jr-deposit" id="jr-deposit-label">전세보증금</label>
                 <p class="help">원 단위로 입력하세요. (예: 500,000,000)</p>
                 <div class="input-wrap">
-                  <input class="input" id="jr-deposit" name="deposit" type="text" inputmode="numeric" data-money placeholder="예: 500,000,000" autocomplete="off">
+                  <input class="input" id="jr-deposit" name="deposit" type="text" inputmode="numeric" data-money placeholder="예: 500,000,000" autocomplete="off" data-default="500,000,000" data-quick="3억,5억,7억,10억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -151,7 +158,7 @@
                 <label for="jr-new-deposit" id="jr-new-deposit-label">조정 후 보증금 (남길 보증금)</label>
                 <p class="help">월세로 돌리지 않고 남겨 둘 보증금입니다.</p>
                 <div class="input-wrap">
-                  <input class="input" id="jr-new-deposit" name="newDeposit" type="text" inputmode="numeric" data-money placeholder="예: 300,000,000" autocomplete="off">
+                  <input class="input" id="jr-new-deposit" name="newDeposit" type="text" inputmode="numeric" data-money placeholder="예: 300,000,000" autocomplete="off" data-default="300,000,000" data-quick="1억,3억,5억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -167,7 +174,7 @@
                 <label for="jr-rate">적용 전환율 (연 %)</label>
                 <p class="help">법정 상한 이내에서 협의한 전환율을 넣으세요.</p>
                 <div class="input-wrap">
-                  <input class="input" id="jr-rate" name="rate" type="number" step="0.01" min="0" max="30" value="5.25">
+                  <input class="input" id="jr-rate" name="rate" type="number" step="0.01" min="0" max="30" value="5.25" inputmode="decimal">
                   <span class="unit">%</span>
                 </div>
               </div>
@@ -207,8 +214,6 @@
           </div>
         </div>
       </section>
-
-      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
 
       <article class="prose">
         <h2>전환율별 금액 한눈에 보기</h2>
@@ -404,6 +409,8 @@
             <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
             <li><a href="../calculators/subscription-score.html">청약가점</a></li>
             <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+            <li><a href="../calculators/jeonse-monthly-rent.html">전월세 전환율</a></li>
+            <li><a href="../calculators/gift-tax.html">증여세</a></li>
           </ul>
         </div>
         <div>
@@ -426,7 +433,7 @@
       </p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
-        <span>문의: asas907595@gmail.com</span>
+        <span>문의: asas907593@gmail.com</span>
       </div>
     </div>
   </footer>

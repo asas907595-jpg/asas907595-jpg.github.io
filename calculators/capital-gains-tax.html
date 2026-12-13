@@ -14,8 +14,15 @@
   <meta property="og:title" content="부동산 양도소득세 계산기 (2026년 기준)">
   <meta property="og:description" content="양도차익부터 지방소득세까지, 1세대 1주택 비과세와 다주택 중과를 반영한 양도소득세 계산기.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/capital-gains-tax.html">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/common.js" defer></script>
+  <meta property="og:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <link rel="stylesheet" href="../css/style.css?v=20261213">
+  <script src="../js/common.js?v=20261213" defer></script>
   <script src="../js/calc-capital-gains.js" defer></script>
   <script type="application/ld+json">
   {
@@ -134,7 +141,7 @@
                 <label for="cgt-transfer">양도가액</label>
                 <p class="help">실제 매도한 금액</p>
                 <div class="input-wrap">
-                  <input class="input" id="cgt-transfer" name="transfer" type="text" inputmode="numeric" data-money placeholder="예: 800,000,000" autocomplete="off">
+                  <input class="input" id="cgt-transfer" name="transfer" type="text" inputmode="numeric" data-money placeholder="예: 800,000,000" autocomplete="off" data-default="1,300,000,000" data-quick="5억,8억,10억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -142,7 +149,7 @@
                 <label for="cgt-acquisition">취득가액</label>
                 <p class="help">매수 금액(분양가 포함)</p>
                 <div class="input-wrap">
-                  <input class="input" id="cgt-acquisition" name="acquisition" type="text" inputmode="numeric" data-money placeholder="예: 500,000,000" autocomplete="off">
+                  <input class="input" id="cgt-acquisition" name="acquisition" type="text" inputmode="numeric" data-money placeholder="예: 500,000,000" autocomplete="off" data-default="900,000,000" data-quick="3억,5억,7억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -150,7 +157,7 @@
                 <label for="cgt-expense">필요경비</label>
                 <p class="help">취득세·중개보수·자본적지출·양도비 등 (모르면 0원)</p>
                 <div class="input-wrap">
-                  <input class="input" id="cgt-expense" name="expense" type="text" inputmode="numeric" data-money placeholder="예: 20,000,000" autocomplete="off">
+                  <input class="input" id="cgt-expense" name="expense" type="text" inputmode="numeric" data-money placeholder="예: 20,000,000" autocomplete="off" data-default="30,000,000">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -158,7 +165,7 @@
                 <label for="cgt-holding">보유기간</label>
                 <p class="help">취득일부터 양도일까지</p>
                 <div class="input-wrap">
-                  <input class="input" id="cgt-holding" name="holding" type="number" min="0" max="100" step="1" value="6">
+                  <input class="input" id="cgt-holding" name="holding" type="number" min="0" max="100" step="1" value="5" inputmode="numeric">
                   <span class="unit">년</span>
                 </div>
               </div>
@@ -166,7 +173,7 @@
                 <label for="cgt-residence">거주기간</label>
                 <p class="help">1세대 1주택 공제·비과세 판정용</p>
                 <div class="input-wrap">
-                  <input class="input" id="cgt-residence" name="residence" type="number" min="0" max="100" step="1" value="0">
+                  <input class="input" id="cgt-residence" name="residence" type="number" min="0" max="100" step="1" value="2" inputmode="numeric">
                   <span class="unit">년</span>
                 </div>
               </div>
@@ -181,7 +188,7 @@
               </div>
               <div class="field span-2">
                 <label class="check-row" for="cgt-single">
-                  <input type="checkbox" id="cgt-single" name="single">
+                  <input type="checkbox" id="cgt-single" name="single" checked>
                   <span><strong>1세대 1주택</strong>입니다 (보유 2년 이상 + 취득 당시 조정대상지역이면 거주 2년 이상)</span>
                 </label>
               </div>
@@ -230,8 +237,6 @@
           </div>
         </div>
       </section>
-
-      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
 
       <article class="prose">
         <h2>양도소득세 계산, 이 순서로 나옵니다</h2>
@@ -431,6 +436,8 @@
             <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
             <li><a href="../calculators/subscription-score.html">청약가점</a></li>
             <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+            <li><a href="../calculators/jeonse-monthly-rent.html">전월세 전환율</a></li>
+            <li><a href="../calculators/gift-tax.html">증여세</a></li>
           </ul>
         </div>
         <div>
@@ -453,7 +460,7 @@
       </p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
-        <span>문의: asas907595@gmail.com</span>
+        <span>문의: asas907593@gmail.com</span>
       </div>
     </div>
   </footer>

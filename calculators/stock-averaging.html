@@ -14,8 +14,15 @@
   <meta property="og:title" content="주식 물타기(평단가) &amp; 목표 수익률 계산기">
   <meta property="og:description" content="추가 매수 후 평균단가와 본전 가격, 목표 수익률을 한 번에 계산합니다.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/stock-averaging.html">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/common.js" defer></script>
+  <meta property="og:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <link rel="stylesheet" href="../css/style.css?v=20261213">
+  <script src="../js/common.js?v=20261213" defer></script>
   <script src="../js/calc-stock.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867"
           crossorigin="anonymous"></script>
@@ -80,28 +87,28 @@
               <div class="field">
                 <label for="st-qty">현재 보유 수량</label>
                 <div class="input-wrap">
-                  <input class="input" id="st-qty" name="qty" type="text" inputmode="numeric" data-money placeholder="예: 100" autocomplete="off">
+                  <input class="input" id="st-qty" name="qty" type="text" inputmode="numeric" data-money placeholder="예: 100" autocomplete="off" data-default="100">
                   <span class="unit">주</span>
                 </div>
               </div>
               <div class="field">
                 <label for="st-avg">현재 평균 매수단가</label>
                 <div class="input-wrap">
-                  <input class="input" id="st-avg" name="avg" type="text" inputmode="decimal" data-money placeholder="예: 92,000" autocomplete="off">
+                  <input class="input" id="st-avg" name="avg" type="text" inputmode="decimal" data-money placeholder="예: 92,000" autocomplete="off" data-default="92,000">
                   <span class="unit">원</span>
                 </div>
               </div>
               <div class="field">
                 <label for="st-add-qty">추가 매수 수량</label>
                 <div class="input-wrap">
-                  <input class="input" id="st-add-qty" name="addQty" type="text" inputmode="numeric" data-money placeholder="예: 50" autocomplete="off">
+                  <input class="input" id="st-add-qty" name="addQty" type="text" inputmode="numeric" data-money placeholder="예: 50" autocomplete="off" data-default="50">
                   <span class="unit">주</span>
                 </div>
               </div>
               <div class="field">
                 <label for="st-add-price">추가 매수 가격</label>
                 <div class="input-wrap">
-                  <input class="input" id="st-add-price" name="addPrice" type="text" inputmode="decimal" data-money placeholder="예: 80,000" autocomplete="off">
+                  <input class="input" id="st-add-price" name="addPrice" type="text" inputmode="decimal" data-money placeholder="예: 80,000" autocomplete="off" data-default="80,000">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -129,7 +136,7 @@
               <div class="field span-2" id="st-target-field">
                 <label for="st-target">목표 매도가</label>
                 <div class="input-wrap">
-                  <input class="input" id="st-target" name="target" type="text" inputmode="decimal" data-money placeholder="예: 95,000" autocomplete="off">
+                  <input class="input" id="st-target" name="target" type="text" inputmode="decimal" data-money placeholder="예: 95,000" autocomplete="off" data-default="95,000">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -177,8 +184,6 @@
           </div>
         </div>
       </section>
-
-      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
 
       <article class="prose">
         <h2>수익률별 시나리오</h2>
@@ -321,6 +326,8 @@
             <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
             <li><a href="../calculators/subscription-score.html">청약가점</a></li>
             <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+            <li><a href="../calculators/jeonse-monthly-rent.html">전월세 전환율</a></li>
+            <li><a href="../calculators/gift-tax.html">증여세</a></li>
           </ul>
         </div>
         <div>
@@ -343,7 +350,7 @@
       </p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
-        <span>문의: asas907595@gmail.com</span>
+        <span>문의: asas907593@gmail.com</span>
       </div>
     </div>
   </footer>

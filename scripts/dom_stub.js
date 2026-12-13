@@ -4,6 +4,10 @@
    Python 검증 스크립트가 PAGE_IDS 배열을 먼저 주입합니다.
    ========================================================================== */
 
+if (typeof Event === "undefined") {
+  var Event = function (type) { this.type = type; };
+}
+
 function El(id, tag) {
   this.id = id || "";
   this.tagName = (tag || "div").toUpperCase();
@@ -62,7 +66,9 @@ Object.defineProperty(El.prototype, "innerHTML", {
 });
 
 El.prototype.setAttribute = function (k, v) { this[k] = v; };
-El.prototype.getAttribute = function (k) { return this[k]; };
+El.prototype.getAttribute = function (k) { return this[k] === undefined ? null : this[k]; };
+El.prototype.hasAttribute = function (k) { return Object.prototype.hasOwnProperty.call(this, k); };
+El.prototype.dispatchEvent = function (ev) { this.fire((ev && ev.type) || "input"); };
 El.prototype.setSelectionRange = function () {};
 El.prototype.select = function () {};
 El.prototype.focus = function () {};

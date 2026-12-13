@@ -115,6 +115,7 @@ REQUIRED_ASSETS = [
     "css/style.css",
     "js/common.js",
     "assets/favicon.svg",
+    "og-image.png",
     "sitemap.xml",
     "robots.txt",
     "ads.txt",
@@ -122,8 +123,14 @@ REQUIRED_ASSETS = [
 ]
 
 PREFERRED_TEXT = [
-    "asas907595@gmail.com",
+    "asas907593@gmail.com",
 ]
+
+# 실제 문의 메일이 아닌 주소(과거 오기) — 한 곳이라도 남으면 실패
+BAD_EMAIL = "asas907595@gmail.com"
+OG_IMAGE_URL = BASE_URL + "/og-image.png"
+# 빈 광고 자리 표시 문구 — 애드센스 스크립트는 유지하고 이 UI만 제거
+AD_PLACEHOLDER = "Advertisement · 광고 영역"
 
 failures = []
 warnings = []
@@ -150,6 +157,9 @@ class PageParser(HTMLParser):
         self.details = 0
         self.tables = 0
         self.ad_slots = 0
+        self.inputs = []
+        self.meta_props = {}
+        self.meta_names = {}
         self.jsonld = []
         self.body_text = []
         self._in_title = False
@@ -177,8 +187,14 @@ class PageParser(HTMLParser):
             prop = (a.get("property") or "").lower()
             if name == "description":
                 self.descriptions.append(a.get("content", ""))
+            if prop:
+                self.meta_props[prop] = a.get("content", "")
+            if name:
+                self.meta_names[name] = a.get("content", "")
             if prop == "og:title":
                 pass
+        if tag == "input":
+            self.inputs.append(a)
         if tag == "link" and a.get("rel") == "canonical":
             self.canonical.append(a.get("href", ""))
         if tag == "h1":
@@ -250,6 +266,18 @@ def check_structure():
         if not (ROOT / asset).exists():
             fail(f"필수 파일 없음: {asset}")
 
+    og_path = ROOT / "og-image.png"
+    if og_path.exists():
+        try:
+            from PIL import Image
+            with Image.open(og_path) as im:
+                if im.size != (1200, 630):
+                    fail(f"og-image.png 크기 {im.size} (1200x630 필요)")
+        except ImportError:
+            warn("Pillow가 없어 og-image.png 크기를 확인하지 못했습니다")
+        except Exception as exc:  # 손상된 이미지
+            fail(f"og-image.png 읽기 실패 — {exc}")
+
     titles = {}
     for page in PAGES:
         path = ROOT / page
@@ -302,9 +330,42 @@ def check_structure():
             if ADSENSE_CLIENT not in html:
                 fail(f"{label}: AdSense 스크립트({ADSENSE_CLIENT}) 없음")
 
+            # 소셜 공유 이미지(og:image / twitter:image)
+            og_img = parser.meta_props.get("og:image")
+            if not og_img:
+                fail(f"{label}: og:image 메타 없음")
+            elif og_img != OG_IMAGE_URL:
+                fail(f"{label}: og:image 주소 불일치 — {og_img} (기대 {OG_IMAGE_URL})")
+            tw_img = parser.meta_names.get("twitter:image")
+            if not tw_img:
+                fail(f"{label}: twitter:image 메타 없음")
+            elif tw_img != OG_IMAGE_URL:
+                fail(f"{label}: twitter:image 주소 불일치 — {tw_img} (기대 {OG_IMAGE_URL})")
+            if parser.meta_names.get("twitter:card") != "summary_large_image":
+                fail(f"{label}: twitter:card(summary_large_image) 없음")
+
             # 상단 내비게이션에 가이드 링크 포함
             if 'guides/index.html">가이드' not in html:
                 fail(f"{label}: 내비게이션에 가이드 링크 없음")
+
+        # 빈 광고 자리 표시와 잘못된 메일 표기
+        if AD_PLACEHOLDER in html or 'class="ad-slot' in html:
+            fail(f"{label}: 빈 광고 자리 표시(placeholder)가 남아 있음")
+        if BAD_EMAIL in html:
+            fail(f"{label}: 잘못된 문의 메일 표기({BAD_EMAIL})")
+
+        # 금액·숫자 입력칸은 inputmode를 가져야 함(모바일 숫자 키팈)
+        for a in parser.inputs:
+            itype = (a.get("type") or "text").lower()
+            if ("data-money" in a or itype == "number") and not a.get("inputmode"):
+                fail(f"{label}: 숫자 입력 inputmode 누락 — {a.get('id') or a.get('name')}")
+
+        # 계산기 페이지 첫 화면 기본값·선택 카드 확인
+        if page in CALC_PAGES:
+            money_inputs = [a for a in parser.inputs if "data-money" in a]
+            has_default = any(a.get("data-default") for a in parser.inputs)
+            if money_inputs and not has_default:
+                fail(f"{label}: 예시 기본값(data-default) 없음 — 첫 화면이 비어 있음")
 
         # 본문 분량(공백 제외)
         if page in CONTENT_PAGES:
@@ -348,8 +409,6 @@ def check_structure():
                 fail(f"{label}: FAQ(details) {parser.details}개 (4개 이상 필요)")
             if parser.tables < 2:
                 fail(f"{label}: 표 {parser.tables}개 (2개 이상 필요)")
-            if parser.ad_slots < 1:
-                warn(f"{label}: 광고 슬롯 없음")
             if "<h2>자주 묻는 질문</h2>" not in html:
                 fail(f"{label}: FAQ 섹션 제목 없음")
             # JS id 연결 확인
@@ -372,7 +431,11 @@ def check_structure():
         for text in PREFERRED_TEXT:
             if page in ("index.html", "about.html", "contact.html", "privacy.html", "terms.html"):
                 if text not in html:
-                    warn(f"{label}: '{text}' 문의처 표기 없음")
+                    fail(f"{label}: '{text}' 문의처 표기 없음")
+
+    readme = (ROOT / "README.md")
+    if readme.exists() and BAD_EMAIL in readme.read_text(encoding="utf-8"):
+        fail(f"README.md: 잘못된 문의 메일 표기({BAD_EMAIL})")
 
     # sitemap 검증
     sitemap = (ROOT / "sitemap.xml")
@@ -483,6 +546,168 @@ def check_dom():
         print(f"  DOM 배선 테스트({name}): {result['passed']}/{result['total']} 통과")
 
 
+def _calc_input_spec(page):
+    """계산기 페이지의 금액 입력칸 설정(기본값·빠른 버튼·단위)을 뽑아냅니다."""
+    html = (ROOT / page).read_text(encoding="utf-8")
+    spec = []
+    for block_match in re.finditer(r'<div class="input-wrap">(.*?)</div>', html, re.S):
+        block = block_match.group(1)
+        tag_match = re.search(r"<input\b[^>]*>", block)
+        if not tag_match:
+            continue
+        tag = tag_match.group(0)
+        id_match = re.search(r'id="([^"]+)"', tag)
+        if not id_match:
+            continue
+        if not any(key in tag for key in ("data-money", "data-quick", "data-default")):
+            continue
+        unit_match = re.search(r'<span class="unit">([^<]*)</span>', block)
+        value_match = re.search(r'\bvalue="([^"]*)"', tag)
+        default_match = re.search(r'data-default="([^"]*)"', tag)
+        quick_match = re.search(r'data-quick="([^"]*)"', tag)
+        spec.append({
+            "id": id_match.group(1),
+            "value": value_match.group(1) if value_match else "",
+            "default": default_match.group(1) if default_match else "",
+            "quick": quick_match.group(1) if quick_match else "",
+            "money": "data-money" in tag,
+            "unit": unit_match.group(1).strip() if unit_match else "",
+        })
+    return spec
+
+
+def check_ui():
+    """금액 한글 보조 표시·빠른 금액 버튼·예시 기본값 등작 확인"""
+    try:
+        import dukpy
+    except ImportError:
+        fail("--run-js: dukpy가 설치되어 있지 않습니다 (pip install dukpy)")
+        return
+
+    stub = (ROOT / "scripts" / "dom_stub.js").read_text(encoding="utf-8")
+    common = (ROOT / "js" / "common.js").read_text(encoding="utf-8")
+    test = (ROOT / "scripts" / "test_ui.js").read_text(encoding="utf-8")
+
+    for page in CALC_PAGES:
+        name = DOM_NAMES[page]
+        spec = _calc_input_spec(page)
+        prelude = "var PAGE_NAME = %s;\nvar PAGE_IDS = %s;\nvar SPEC = %s;\n" % (
+            json.dumps(name), json.dumps(IDS_BY_PAGE.get(page, [])), json.dumps(spec))
+        code = "\n".join([prelude, stub, common, test])
+        try:
+            raw = dukpy.evaljs(code)
+        except Exception as exc:
+            fail(f"입력 편의 테스트({name}) 실행 오류: {exc}")
+            continue
+        result = json.loads(raw)
+        for f in result["failures"]:
+            fail(f"입력 편의 테스트({name}): {f}")
+        print(f"  입력 편의 테스트({name}): {result['passed']}/{result['total']} 통과")
+
+
+FIRST_SCREEN_RESULT = {
+    "calculators/capital-gains-tax.html": "cgt-total",
+    "calculators/brokerage-fee.html": "bf-total",
+    "calculators/loan-interest.html": "loan-first",
+    "calculators/stock-averaging.html": "st-total",
+    "calculators/salary-net.html": "sal-net",
+    "calculators/severance-pay.html": "sev-total",
+    "calculators/subscription-score.html": "sub-total",
+    "calculators/acquisition-tax.html": "acq-total",
+    "calculators/jeonse-monthly-rent.html": "jr-total",
+    "calculators/gift-tax.html": "gt-total",
+}
+
+
+def _first_screen_spec(page):
+    """첫 화면 기본값(입력·선택·체크·라디오)을 모아 반환합니다."""
+    html = (ROOT / page).read_text(encoding="utf-8")
+    values = {}
+    checks = []
+    radios = {}
+    for tag in re.findall(r"<input\b[^>]*>", html):
+        id_match = re.search(r'id="([^"]+)"', tag)
+        name_match = re.search(r'name="([^"]+)"', tag)
+        type_match = re.search(r'type="([^"]*)"', tag)
+        itype = (type_match.group(1) if type_match else "text").lower()
+        if itype == "radio":
+            if not name_match:
+                continue
+            value_match = re.search(r'value="([^"]*)"', tag)
+            radios.setdefault(name_match.group(1), []).append({
+                "value": value_match.group(1) if value_match else "",
+                "checked": bool(re.search(r"\bchecked\b", tag)),
+            })
+            continue
+        default_match = re.search(r'data-default="([^"]*)"', tag)
+        value_match = re.search(r'\bvalue="([^"]*)"', tag)
+        if itype == "checkbox":
+            if re.search(r"\bchecked\b", tag) and id_match:
+                checks.append(id_match.group(1))
+            continue
+        if itype in ("hidden", "submit", "button", "file", "reset"):
+            continue
+        if not id_match:
+            continue
+        if default_match:
+            values[id_match.group(1)] = default_match.group(1)
+        elif value_match:
+            values[id_match.group(1)] = value_match.group(1)
+
+    selects = {}
+    for m in re.finditer(r'<select\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</select>', html, re.S):
+        opts = re.findall(r"<option\b[^>]*>", m.group(2))
+        if not opts:
+            continue
+        chosen = [o for o in opts if re.search(r"\bselected\b", o)]
+        pick = chosen[0] if chosen else opts[0]
+        value_match = re.search(r'value="([^"]*)"', pick)
+        selects[m.group(1)] = value_match.group(1) if value_match else ""
+
+    form_match = re.search(r'<form\b[^>]*\bid="([^"]+)"', html)
+    return {
+        "form": form_match.group(1) if form_match else "",
+        "result": FIRST_SCREEN_RESULT[page],
+        "values": values,
+        "selects": selects,
+        "checks": checks,
+        "radios": radios,
+    }
+
+
+def check_first_screen():
+    """처음 열었을 때 예시 값으로 바로 결과가 나오는지 확인"""
+    try:
+        import dukpy
+    except ImportError:
+        fail("--run-js: dukpy가 설치되어 있지 않습니다 (pip install dukpy)")
+        return
+
+    if not FIRST_SCREEN_RESULT:
+        return
+
+    stub = (ROOT / "scripts" / "dom_stub.js").read_text(encoding="utf-8")
+    common = (ROOT / "js" / "common.js").read_text(encoding="utf-8")
+    test = (ROOT / "scripts" / "test_first_screen.js").read_text(encoding="utf-8")
+
+    for page, result_id in FIRST_SCREEN_RESULT.items():
+        name = DOM_NAMES[page]
+        spec = _first_screen_spec(page)
+        prelude = "var PAGE_NAME = %s;\nvar PAGE_IDS = %s;\nvar PAGE_SPEC = %s;\n" % (
+            json.dumps(name), json.dumps(IDS_BY_PAGE.get(page, [])), json.dumps(spec))
+        calc = (ROOT / CALC_PAGES[page]).read_text(encoding="utf-8")
+        code = "\n".join([prelude, stub, common, calc, test])
+        try:
+            raw = dukpy.evaljs(code)
+        except Exception as exc:
+            fail(f"첫 화면 테스트({name}) 실행 오류: {exc}")
+            continue
+        outcome = json.loads(raw)
+        for f in outcome["failures"]:
+            fail(f"첫 화면 테스트({name}): {f}")
+        print(f"  첫 화면 테스트({name}): {outcome['passed']}/{outcome['total']} 통과")
+
+
 def main():
     ap = argparse.ArgumentParser(description="계산키트 사이트 검증")
     ap.add_argument("--run-js", action="store_true", help="계산 로직 단위 테스트도 실행")
@@ -494,6 +719,8 @@ def main():
     if args.run_js:
         check_js()
         check_dom()
+        check_ui()
+        check_first_screen()
 
     if warnings:
         print("\n경고:")

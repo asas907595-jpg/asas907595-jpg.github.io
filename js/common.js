@@ -137,6 +137,140 @@
     }
   }
 
+  /* ---------- 한글 금액 읽기 ---------- */
+
+  /** 350000000 -> '3억 5,000만' (금액을 0 개수 세지 않고 읽도록) */
+  App.koreanWon = function (n) {
+    n = Math.round(Math.abs(App.toNumber(n)));
+    if (!n) return "";
+    var jo = Math.floor(n / 1000000000000);
+    var eok = Math.floor((n % 1000000000000) / 100000000);
+    var man = Math.floor((n % 100000000) / 10000);
+    var won = n % 10000;
+    var parts = [];
+    if (jo) parts.push(App.comma(jo) + "조");
+    if (eok) parts.push(App.comma(eok) + "억");
+    if (man) parts.push(App.comma(man) + "만");
+    if (!jo && !eok && !man) return App.comma(won) + "원";
+    if (won) parts.push(App.comma(won));
+    return parts.join(" ");
+  };
+
+  /* ---------- 한글 금액 보조 표시 ---------- */
+
+  var HINT_MIN = 100000; // 10만 원 이상일 때만 표시
+
+  function moneyHintText(value) {
+    var n = App.toNumber(value);
+    if (n < HINT_MIN) return "";
+    var text = App.koreanWon(n);
+    if (!text) return "";
+    return /원$/.test(text) ? text : text + " 원";
+  }
+
+  function isWonField(input) {
+    var wrap = input.parentNode;
+    if (!wrap || !wrap.querySelector) return false;
+    var unit = wrap.querySelector(".unit");
+    return !!(unit && String(unit.textContent).trim() === "원");
+  }
+
+  function initMoneyHints() {
+    var inputs = document.querySelectorAll("input[data-money]");
+    for (var i = 0; i < inputs.length; i++) {
+      (function (input) {
+        if (!isWonField(input)) return;
+        var hint = document.createElement("p");
+        hint.className = "money-hint";
+        hint.setAttribute("aria-live", "polite");
+        function update() {
+          var text = moneyHintText(input.value);
+          hint.textContent = text;
+          hint.hidden = !text;
+        }
+        update();
+        input.addEventListener("input", update);
+        input.addEventListener("change", update);
+        input.addEventListener("blur", update);
+        var wrap = input.parentNode;
+        if (wrap && wrap.parentNode) wrap.parentNode.appendChild(hint);
+      })(inputs[i]);
+    }
+  }
+
+  /* ---------- 빠른 금액 버튼 (1,000만 / 5,000만 / 1억 …) ---------- */
+
+  var QUICK_UNITS = { "조": 1000000000000, "억": 100000000, "천만": 10000000, "백만": 1000000, "만": 10000, "원": 1 };
+
+  function parseQuickAmount(label) {
+    var s = String(label).replace(/[,\s]/g, "");
+    var m = s.match(/^([0-9]*\.?[0-9]+)(조|억|천만|백만|만|원)$/);
+    if (!m) return 0;
+    return Math.round(parseFloat(m[1]) * QUICK_UNITS[m[2]]);
+  }
+
+  function fireInput(input) {
+    var ev;
+    try {
+      ev = new Event("input", { bubbles: true });
+    } catch (err) {
+      ev = document.createEvent("Event");
+      ev.initEvent("input", true, false);
+    }
+    input.dispatchEvent(ev);
+  }
+
+  function initQuickAmounts() {
+    var inputs = document.querySelectorAll("input[data-quick]");
+    for (var i = 0; i < inputs.length; i++) {
+      (function (input) {
+        var labels = String(input.getAttribute("data-quick") || "").split(",");
+        if (!labels.length) return;
+        var box = document.createElement("div");
+        box.className = "quick-amounts";
+        box.setAttribute("role", "group");
+        box.setAttribute("aria-label", "빠른 금액 입력");
+        var added = 0;
+        for (var j = 0; j < labels.length; j++) {
+          (function (label) {
+            var amount = parseQuickAmount(label);
+            if (!amount) return;
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "quick-btn";
+            btn.textContent = label;
+            btn.setAttribute("title", App.koreanWon(amount) + " 원 채우기");
+            btn.addEventListener("click", function () {
+              input.value = App.comma(amount);
+              fireInput(input);
+              input.focus();
+            });
+            box.appendChild(btn);
+            added++;
+          })(labels[j].trim());
+        }
+        if (!added) return;
+        var wrap = input.parentNode;
+        if (wrap && wrap.parentNode) wrap.parentNode.appendChild(box);
+      })(inputs[i]);
+    }
+  }
+
+  /* ---------- 예시 기본값 ---------- */
+
+  /** 공유 링크(?a=…)로 들어오지 않은 첫 방문이면 예시 값을 채워 바로 결과를 보여 줍니다. */
+  function initSampleDefaults() {
+    if (window.location && window.location.search) return;
+    var inputs = document.querySelectorAll("input[data-default]");
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      if (input.value !== "" && input.value !== undefined) continue;
+      var raw = input.getAttribute("data-default") || "";
+      if (!raw) continue;
+      input.value = input.hasAttribute("data-money") ? App.comma(App.toNumber(raw)) : raw;
+    }
+  }
+
   /* ---------- 토스트 ---------- */
 
   var toastTimer = null;
@@ -257,7 +391,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     initNav();
     initYear();
+    initSampleDefaults();
     initMoneyInputs();
+    initMoneyHints();
+    initQuickAmounts();
     initCopyButtons();
   });
 

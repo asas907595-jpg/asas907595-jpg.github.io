@@ -14,8 +14,15 @@
   <meta property="og:title" content="연봉 실수령액 계산기 (2026년 요율)">
   <meta property="og:description" content="2026년 4대보험 요율과 소득세를 반영한 월 실수령액 계산기.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/salary-net.html">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/common.js" defer></script>
+  <meta property="og:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <link rel="stylesheet" href="../css/style.css?v=20261213">
+  <script src="../js/common.js?v=20261213" defer></script>
   <script src="../js/calc-salary.js" defer></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867"
           crossorigin="anonymous"></script>
@@ -93,7 +100,7 @@
               <div class="field span-2">
                 <label for="sal-amount" id="sal-amount-label">연봉</label>
                 <div class="input-wrap">
-                  <input class="input" id="sal-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 50,000,000" autocomplete="off">
+                  <input class="input" id="sal-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 50,000,000" autocomplete="off" data-default="50,000,000" data-quick="3천만,5천만,1억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -109,7 +116,7 @@
                 <label for="sal-family">부양가족 수</label>
                 <p class="help">본인 포함 인원</p>
                 <div class="input-wrap">
-                  <input class="input" id="sal-family" name="family" type="number" min="1" max="10" step="1" value="1">
+                  <input class="input" id="sal-family" name="family" type="number" min="1" max="10" step="1" value="1" inputmode="numeric">
                   <span class="unit">명</span>
                 </div>
               </div>
@@ -117,7 +124,7 @@
                 <label for="sal-children">20세 이하 자녀 수</label>
                 <p class="help">자녀세액공제(연 1명 15만 원, 2명 30만 원, 3명 이상 30만 원 + 1명당 30만 원)에 반영됩니다.</p>
                 <div class="input-wrap">
-                  <input class="input" id="sal-children" name="children" type="number" min="0" max="10" step="1" value="0">
+                  <input class="input" id="sal-children" name="children" type="number" min="0" max="10" step="1" value="0" inputmode="numeric">
                   <span class="unit">명</span>
                 </div>
               </div>
@@ -163,8 +170,6 @@
           </div>
         </div>
       </section>
-
-      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
 
       <article class="prose">
         <h2>2026년 4대보험 요율표</h2>
@@ -325,6 +330,8 @@
             <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
             <li><a href="../calculators/subscription-score.html">청약가점</a></li>
             <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+            <li><a href="../calculators/jeonse-monthly-rent.html">전월세 전환율</a></li>
+            <li><a href="../calculators/gift-tax.html">증여세</a></li>
           </ul>
         </div>
         <div>
@@ -347,7 +354,7 @@
       </p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
-        <span>문의: asas907595@gmail.com</span>
+        <span>문의: asas907593@gmail.com</span>
       </div>
     </div>
   </footer>

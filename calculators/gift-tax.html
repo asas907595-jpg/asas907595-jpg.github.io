@@ -16,8 +16,15 @@
   <meta property="og:description" content="공제 한도와 누진세율, 세대생략 할증, 신고 공제를 반영한 예상 증여세.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/gift-tax.html">
   <meta property="og:locale" content="ko_KR">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/common.js" defer></script>
+  <meta property="og:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://asas907595-jpg.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="계산키트 — 생활·세금·금융 무료 계산기" />
+  <link rel="stylesheet" href="../css/style.css?v=20261213">
+  <script src="../js/common.js?v=20261213" defer></script>
   <script src="../js/calc-gift.js?v=20261213" defer></script>
   <script type="application/ld+json">
   {
@@ -139,7 +146,7 @@
                 <label for="gt-amount">증여재산가액</label>
                 <p class="help">시가로 평가한 금액을 원 단위로 입력하세요.</p>
                 <div class="input-wrap">
-                  <input class="input" id="gt-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 100,000,000" autocomplete="off">
+                  <input class="input" id="gt-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 100,000,000" autocomplete="off" data-default="100,000,000" data-quick="5천만,1억,3억,5억">
                   <span class="unit">원</span>
                 </div>
               </div>
@@ -215,8 +222,6 @@
           </div>
         </div>
       </section>
-
-      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
 
       <article class="prose">
         <h2>계산 과정</h2>
@@ -394,6 +399,8 @@
             <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
             <li><a href="../calculators/subscription-score.html">청약가점</a></li>
             <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+            <li><a href="../calculators/jeonse-monthly-rent.html">전월세 전환율</a></li>
+            <li><a href="../calculators/gift-tax.html">증여세</a></li>
           </ul>
         </div>
         <div>
@@ -416,7 +423,7 @@
       </p>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
-        <span>문의: asas907595@gmail.com</span>
+        <span>문의: asas907593@gmail.com</span>
       </div>
     </div>
   </footer>
