@@ -45,6 +45,11 @@ PAGES = [
     "guides/severance-and-irp-tax.html",
     "guides/salary-2026-deductions.html",
     "guides/subscription-strategy-2026.html",
+    "guides/dsr-stress-loan-limit.html",
+    "guides/acquisition-tax-exemption-2026.html",
+    "guides/brokerage-fee-negotiation-guide.html",
+    "guides/stock-averaging-and-tax-2026.html",
+    "guides/year-end-tax-settlement-2026.html",
 ]
 
 CALC_PAGES = {
@@ -77,6 +82,11 @@ CONTENT_PAGES = list(CALC_PAGES.keys()) + [
     "guides/severance-and-irp-tax.html",
     "guides/salary-2026-deductions.html",
     "guides/subscription-strategy-2026.html",
+    "guides/dsr-stress-loan-limit.html",
+    "guides/acquisition-tax-exemption-2026.html",
+    "guides/brokerage-fee-negotiation-guide.html",
+    "guides/stock-averaging-and-tax-2026.html",
+    "guides/year-end-tax-settlement-2026.html",
 ]
 MIN_CONTENT_CHARS = 2500
 

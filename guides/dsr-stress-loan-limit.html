@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026년 스트레스 DSR 계산법, 주담대·신용대출 한도 | 계산키트</title>
+  <meta name="description" content="2026년 3단계 스트레스 DSR의 스트레스 금리와 적용비율을 정리하고, 연소득 6,000만 원·주담대 4.3%·30년 예시로 한도가 3억 310만 원에서 2억 1,880만 원으로 줄어드는 과정을 계산합니다.">
+  <meta name="keywords" content="스트레스 DSR, DSR 계산, 주담대 한도, 신용대출 한도, 2026 DSR, 총부채원리금상환비율">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/guides/dsr-stress-loan-limit.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="계산키트">
+  <meta property="og:title" content="2026년 스트레스 DSR, 한도는 어떻게 줄어드나">
+  <meta property="og:description" content="3.0%p가 붙으면 같은 소득으로 빌릴 수 있는 금액은 얼마나 줄까. 계산 예시로 확인합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/guides/dsr-stress-loan-limit.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "2026년 스트레스 DSR, 한도는 어떻게 줄어드나",
+  "description": "2026년 3단계 스트레스 DSR의 스트레스 금리와 적용비율을 정리하고, 연소득 6,000만 원·주담대 4.3%·30년 예시로 한도가 3억 310만 원에서 2억 1,880만 원으로 줄어드는 과정을 계산합니다.",
+  "url": "https://asas907595-jpg.github.io/guides/dsr-stress-loan-limit.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://asas907595-jpg.github.io/guides/dsr-stress-loan-limit.html"
+  },
+  "datePublished": "2026-12-13",
+  "dateModified": "2026-12-13",
+  "inLanguage": "ko",
+  "author": {
+    "@type": "Organization",
+    "name": "계산키트",
+    "url": "https://asas907595-jpg.github.io/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "계산키트",
+    "url": "https://asas907595-jpg.github.io/"
+  }
+}
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867"
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="계산키트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 7.5h8M8 11.5h3M8 15.5h3M14.5 11.8v3.4M12.8 13.5h3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>계산키트 <small>GYESANKIT</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="bars" aria-hidden="true"><span></span></span> 메뉴
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../calculators/capital-gains-tax.html">양도세</a>
+        <a href="../calculators/brokerage-fee.html">중개보수</a>
+        <a href="../calculators/loan-interest.html">대출이자</a>
+        <a href="../calculators/stock-averaging.html">평단가</a>
+        <a href="../calculators/salary-net.html">실수령액</a>
+        <a href="../guides/index.html" aria-current="page">가이드</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../guides/index.html">가이드</a></li>
+          <li aria-current="page">스트레스 DSR</li>
+        </ol>
+      </nav>
+      <h1>2026년 스트레스 DSR, 한도는 어떻게 줄어드나</h1>
+      <p>같은 연소득 6,000만 원, 같은 금리 4.3%, 같은 30년인데 심사에서 3.0%p가 더 붙으면 주담대 한도는 3억 310만 원에서 2억 1,880만 원으로 줄어듭니다. 실제로 내는 이자는 그대로입니다. 스트레스 DSR이 무엇을 바꾸고 무엇을 바꾸지 않는지, 숫자로 따라갑니다.</p>
+      <span class="updated">2026년 12월 기준 · 금융위원회 3단계 스트레스 DSR 행정지도</span>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <article class="page-body prose">
+        <div class="toc">
+          <strong>이 글의 순서</strong>
+          <ol>
+            <li><a href="#what">DSR은 '갚을 수 있는가'를 재는 비율</a></li>
+            <li><a href="#stage">2026년에는 어떤 숫자가 붙나</a></li>
+            <li><a href="#type">금리유형이 한도를 바꾼다</a></li>
+            <li><a href="#example">연소득 6,000만 원 주담대 한도 계산</a></li>
+            <li><a href="#credit">신용대출은 조건이 다르다</a></li>
+            <li><a href="#raise">한도를 늘리는 다섯 가지</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+          </ol>
+        </div>
+
+        <h2 id="what">DSR은 '갚을 수 있는가'를 재는 비율</h2>
+        <p>
+          DSR(총부채원리금상환비율, Debt Service Ratio)은 한 해 동안 갚아야 하는 모든 대출의 원리금을 연소득으로 나눈 값입니다. 은행권은 이 비율이 40%를 넘지 않도록 심사하고, 2금융권(저축은행·상호금융·여전사·보험)은 50%를 기준으로 삼습니다. 연소득이 6,000만 원이라면 1년에 갚을 수 있는 원리금 총액이 2,400만 원이라는 뜻입니다. 월로 나누면 200만 원입니다.
+        </p>
+        <p>
+          여기에 스트레스 DSR은 한 가지를 더합니다. 지금 금리가 아니라 <strong>금리가 올라도 갚을 수 있는지</strong>를 봅니다. 실제 적용 금리에 스트레스 금리를 더한 심사용 금리로 원리금을 다시 계산해 한도를 정합니다. 그래서 스트레스 DSR은 이자를 더 내는 제도가 아니라 한도를 줄이는 제도입니다. 대출을 받은 뒤에는 은행이 안내한 실제 금리로만 이자를 냅니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>DSR 기준과 산정 범위</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">내용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>은행권 DSR 한도</td><td>40%</td></tr>
+              <tr><td>2금융권 DSR 한도</td><td>50%</td></tr>
+              <tr><td>합산되는 대출</td><td>주택담보대출, 신용대출, 자동차 할부, 카드론 등 가계대출의 원리금</td></tr>
+              <tr><td>별도 기준</td><td>중도금·이주비 대출처럼 제도상 빠지는 대출, 신생아 특례·버팀목 등 정책대출</td></tr>
+              <tr><td>판단 시점</td><td>신규 대출 심사, 증액 대출 심사</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">전세자금대출과 정책대출은 상품별로 포함 여부와 기준이 달라, 같은 소득이라도 은행의 심사 결과가 다를 수 있습니다.</p>
+        <p>
+          DSR이 40%라는 말은 '소득의 40%까지 갚아도 된다'는 허용치가 아닙니다. 이미 갚고 있는 대출이 있으면 그 원리금을 먼저 빼고 남은 여력으로 새 대출의 한도를 계산합니다. 연소득 6,000만 원에 기존 신용대출 원리금이 연 600만 원이라면, 새 주담대에 쓸 수 있는 여력은 2,400만 원이 아니라 1,800만 원입니다.
+        </p>
+
+        <h2 id="stage">2026년에는 어떤 숫자가 붙나</h2>
+        <p>
+          스트레스 DSR은 2024년 2월 1단계(0.38%p, 수도권·규제지역 주담대)로 시작해 같은 해 9월 2단계(0.75%p, 2금융권·신용대출까지), 2025년 7월 3단계(1.5%p, 모든 가계대출)로 확대됐습니다. 2025년 10월 16일에는 수도권·규제지역 주담대의 스트레스 금리 하한이 3.0%로 올라갔고, 그 구조가 2026년 12월 현재까지 이어지고 있습니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>2026년 7월 1일~12월 31일 적용되는 스트레스 금리</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">스트레스 금리</th><th scope="col">적용비율</th><th scope="col">실효 가산</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>수도권·규제지역 주담대 (변동형)</td><td>3.0%</td><td>100%</td><td>3.00%p</td></tr>
+              <tr><td>수도권·규제지역 주담대 (혼합형, 고정 30~50%)</td><td>3.0%</td><td>60%</td><td>1.80%p</td></tr>
+              <tr><td>지방 주담대 (변동형)</td><td>0.75%</td><td>100%</td><td>0.75%p</td></tr>
+              <tr><td>지방 주담대 (혼합형, 고정 30~50%)</td><td>0.75%</td><td>40%</td><td>0.30%p</td></tr>
+              <tr><td>신용대출 (총잔액 1억 원 초과)</td><td>1.5%</td><td>100%</td><td>1.50%p</td></tr>
+              <tr><td>신용대출 (만기 5년 이상 고정)</td><td>1.5%</td><td>0%</td><td>없음</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">'지방'은 수도권 밖이거나 규제지역이 아닌 곳을 말합니다. 수도권이면서 규제지역이 아닌 곳에도 3.0%가 적용됩니다.</p>
+        <p>
+          스트레스 금리는 한국은행이 발표하는 예금은행 가계대출 신규취급 가중평균금리를 기준으로, 최근 5년 중 가장 높았던 금리와 현재 금리의 차이로 정합니다. 여기에 하한 1.5%와 상한 3.0%를 두고, 수도권·규제지역 주담대에는 3.0% 이상을 적용합니다. 매년 6월과 12월에 다시 산정하므로, 하반기와 상반기의 숫자가 다를 수 있습니다.
+        </p>
+        <p>
+          지방 주담대는 3단계 시행 때부터 유예가 적용되어 2026년 12월 31일까지 2단계 수준(0.75%와 2단계 적용비율)을 씁니다. 2027년 1월 1일부터는 산정값 1.5%와 3단계 비율로 전환할 예정이지만, 12월 산정 결과와 유예 연장 여부에 따라 확정되지 않았습니다. 2027년에 대출을 계획하고 있다면 실행 시점에 금융위원회 공고를 다시 확인해야 합니다.
+        </p>
+
+        <h2 id="type">금리유형이 한도를 바꾼다</h2>
+        <p>
+          같은 주담대라도 금리유형에 따라 스트레스 금리가 붙는 비율이 다릅니다. 기준은 상품의 이름이 아니라 <strong>만기 대비 고정금리 기간의 비중</strong>입니다. 변동형은 100%, 혼합형과 주기형은 고정금리 기간이 길수록 비율이 낮아집니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>주담대 금리유형별 스트레스 금리 적용비율</caption>
+            <thead>
+              <tr><th scope="col">고정금리 기간 ÷ 만기</th><th scope="col">혼합형</th><th scope="col">주기형</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>변동형</td><td>100%</td><td>—</td></tr>
+              <tr><td>5년 미만</td><td>100%</td><td>—</td></tr>
+              <tr><td>30% 미만</td><td>80%</td><td>40%</td></tr>
+              <tr><td>30~50%</td><td>60%</td><td>30%</td></tr>
+              <tr><td>50~70%</td><td>40%</td><td>20%</td></tr>
+              <tr><td>70% 이상</td><td>적용 없음</td><td>10%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          30년 만기 혼합형에서 고정금리를 10년 약정했다면 고정금리 비중이 33%이므로 적용비율은 60%입니다. 스트레스 금리 3.0%에 60%를 곱한 1.8%p만 심사금리에 더해집니다. 같은 은행, 같은 명목 금리라도 3년 고정(비중 10%)이면 100%가 붙어 한도가 더 줄어듭니다. 반대로 고정금리 비중이 70%를 넘으면 스트레스 금리가 아예 붙지 않습니다.
+        </p>
+        <p>
+          그래서 대출을 비교할 때는 금리 숫자만 볼 것이 아니라, 만기와 고정금리 기간을 함께 놓고 봐야 합니다. 금리가 0.1%p 높아도 고정금리 비중이 커서 스트레스 가산이 줄면, 한도는 오히려 늘어날 수 있습니다. 대출 설명서의 '고정금리 기간'과 '만기'를 확인하고, <a href="../calculators/loan-interest.html">대출 이자 계산기</a>로 월 납입액을 먼저 계산해 두면 상담 자리에서 비교가 빨라집니다.
+        </p>
+
+        <h2 id="example">연소득 6,000만 원 주담대 한도 계산</h2>
+        <p>
+          연소득 6,000만 원, 기존 신용대출의 연 원리금 600만 원, 신규 주담대 금리 4.3%, 만기 30년, 수도권 주택을 가정합니다. 네 단계로 계산합니다.
+        </p>
+        <ol class="steps">
+          <li><strong>연 상환 한도를 구합니다</strong>연소득 6,000만 원 × DSR 40% = 2,400만 원</li>
+          <li><strong>기존 대출을 뺍니다</strong>2,400만 원 − 600만 원 = 1,800만 원</li>
+          <li><strong>심사금리를 만듭니다</strong>4.3% + 3.0% = 7.3%</li>
+          <li><strong>원금으로 환산합니다</strong>7.3%·30년 원리금균등으로 연 1,800만 원(월 150만 원)을 갚는 원금 = 약 2억 1,880만 원</li>
+        </ol>
+        <div class="table-wrap">
+          <table>
+            <caption>스트레스 DSR 적용 전후 한도 (연소득 6,000만 원, 4.3%·30년, 기존 대출 연 600만 원)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">심사금리</th><th scope="col">연 상환액</th><th scope="col">주담대 한도</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>스트레스 미적용</td><td>4.3%</td><td>1,800만 원</td><td>3억 310만 원</td></tr>
+              <tr><td>스트레스 적용 (수도권)</td><td>7.3%</td><td>1,800만 원</td><td>2억 1,880만 원</td></tr>
+              <tr><td>차이</td><td>+3.0%p</td><td>같음</td><td>−8,430만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">원리금균등분할상환, 거치기간 없음, 기존 대출의 금리 변동 없음을 가정한 값입니다.</p>
+        <p>
+          같은 소득과 같은 금리인데 한도가 8,430만 원 줄었습니다. 실제로 내는 이자는 4.3% 기준이지만, 은행은 7.3%에서도 갚을 수 있는지를 봅니다. 이 차액이 매매 계약에서 그대로 자기자금 부담으로 돌아옵니다.
+        </p>
+        <p>
+          소득별로 보면 차이가 더 선명합니다. 기존 대출이 없다고 가정하고 같은 조건(4.3%·30년, 수도권 7.3%·지방 5.05%)으로 계산한 한도입니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>연소득별 주담대 한도 (DSR 40%, 4.3%·30년, 기존 대출 없음)</caption>
+            <thead>
+              <tr><th scope="col">연소득</th><th scope="col">수도권 (심사 7.3%)</th><th scope="col">지방 (심사 5.05%)</th><th scope="col">차이</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5,000만 원</td><td>2억 4,310만 원</td><td>3억 870만 원</td><td>6,560만 원</td></tr>
+              <tr><td>7,000만 원</td><td>3억 4,030만 원</td><td>4억 3,220만 원</td><td>9,190만 원</td></tr>
+              <tr><td>1억 원</td><td>4억 8,620만 원</td><td>6억 1,740만 원</td><td>1억 3,120만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          DSR 한도가 곧 대출 한도는 아닙니다. 담보가치 대비 LTV, DTI, 가격대별 상한이 각각 계산되고 그중 가장 작은 값이 적용됩니다. 예를 들어 규제지역 12억 원 아파트에 LTV 40%가 적용되면 담보 기준 한도가 4억 8,000만 원이라, 소득이 1억 원이어도 LTV가 먼저 걸릴 수 있습니다. 계약 전에 은행에 DSR·LTV·DTI를 각각 확인해 달라고 요청하는 것이 정확합니다.
+        </p>
+
+        <h2 id="credit">신용대출은 조건이 다르다</h2>
+        <p>
+          신용대출에는 세 가지 차이가 있습니다. 첫째, 총잔액이 1억 원을 넘을 때만 스트레스 금리가 붙습니다. 1억 원 이하라면 스트레스 금리 없이 DSR만 적용됩니다. 둘째, 만기 5년 이상 고정금리는 스트레스 금리를 적용하지 않고, 3~5년 고정은 60%, 그 외 변동·1년 만기 상품은 100%를 적용합니다. 셋째, 만기가 짧아 원금 상환 부담이 커서 같은 금액이라도 주담대보다 DSR을 많이 차지합니다.
+        </p>
+        <p>
+          연소득 4,000만 원, 기존 신용대출 연 원리금 300만 원, 신규 신용대출 5,000만 원, 금리 5.0%, 만기 5년, 기존과 신규를 합친 잔액 1억 2,000만 원을 예로 듭니다. 총잔액이 1억 원을 넘으므로 스트레스 금리 1.5%p가 붙어 심사금리는 6.5%가 됩니다. DSR 40%의 연 상환 한도 1,600만 원에서 기존 300만 원을 빼면 1,300만 원, 월 108만 원입니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>신용대출 한도 비교 (연소득 4,000만 원, 5.0%·5년, 기존 대출 연 300만 원)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">심사금리</th><th scope="col">월 상환 여력</th><th scope="col">신용대출 한도</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>스트레스 미적용</td><td>5.0%</td><td>108만 원</td><td>5,741만 원</td></tr>
+              <tr><td>스트레스 적용</td><td>6.5%</td><td>108만 원</td><td>5,537만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          5,000만 원은 두 경우 모두 한도 안에 들어옵니다. 다만 5,000만 원을 6.5%·5년으로 빌리면 월 97만 8,000원, 연 1,174만 원을 갚아야 합니다. 연소득 4,000만 원의 DSR 40% 한도 1,600만 원 가운데 4분의 3을 이 한 건이 쓰는 셈입니다. 이 상태에서 주담대를 추가하면 신용대출 원리금이 먼저 차감되어 주택 구입 한도가 크게 줄어듭니다. 주택을 살 계획이 있다면 신용대출을 먼저 정리하는 편이 순서상 유리합니다.
+        </p>
+
+        <h2 id="raise">한도를 늘리는 다섯 가지</h2>
+        <p>
+          한도가 부족할 때는 금리를 낮추는 것보다 구조를 바꾸는 쪽이 효과가 큰 경우가 많습니다. 아래 순서로 확인해 보세요.
+        </p>
+        <ul>
+          <li><strong>고정금리 비중을 늘립니다</strong>변동형(가산 3.0%p)에서 10년 고정 혼합형(가산 1.8%p)으로 바꾸면 심사금리가 1.2%p 낮아져 한도가 늘어납니다. 금리가 조금 높아도 한도가 필요한 상황이라면 유리할 수 있습니다.</li>
+          <li><strong>만기를 늘립니다</strong>30년을 40년으로 늘리면 월 납입액이 줄어 같은 DSR로 더 많은 원금을 빌릴 수 있습니다. 다만 총이자는 늘어납니다.</li>
+          <li><strong>기존 신용대출을 정리합니다</strong>연 원리금 600만 원을 갚으면 그만큼 신규 한도가 늘어납니다. 위 예시의 7.3% 기준으로는 약 7,290만 원(600만 ÷ 0.0823)의 여력이 생깁니다.</li>
+          <li><strong>부부 소득을 합산합니다</strong>맞벌이라면 두 사람 소득 합계로 DSR을 계산합니다. 공동명의와 함께 상담하면 한도가 크게 달라질 수 있습니다.</li>
+          <li><strong>정책대출을 검토합니다</strong>신생아 특례 디딤돌, 버팀목, 보금자리론 등은 DSR과 별도의 기준을 적용하는 상품이 있습니다. 자격 요건과 금리, 한도를 함께 비교하세요.</li>
+        </ul>
+        <div class="notice">
+          <span class="ico" aria-hidden="true">ℹ️</span>
+          <div>
+            <p>증액 없는 만기 연장과 같은 은행 안에서의 대환은 DSR을 새로 심사하지 않는 경우가 많습니다. 다만 다른 은행으로 갈아타면 새 대출로 보아 DSR을 다시 계산합니다. 갈아타기 전에 <a href="../calculators/loan-interest.html">대출 이자 계산기</a>로 총이자와 중도상환수수료를 함께 비교하세요.</p>
+          </div>
+        </div>
+
+        <h2 id="faq">자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>스트레스 DSR이 적용되면 실제 이자가 오르나요?</summary>
+            <div>
+              <p>아니요. 스트레스 금리는 신규 대출 심사에만 쓰입니다. 실제로 내는 이자는 은행이 안내한 적용 금리로 계산합니다. 스트레스 DSR이 강해지면 한도가 줄어 자기자금이 늘어날 뿐, 이자 부담이 커지지는 않습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>수도권이지만 규제지역이 아니어도 3.0%가 붙나요?</summary>
+            <div>
+              <p>네. 3.0% 하한은 규제지역만이 아니라 수도권 전체 주담대에 적용됩니다. 수도권이면서 규제지역이 아닌 곳도 3.0%, 수도권 밖이거나 규제지역이 아닌 지방은 0.75%(2026년 12월 31일까지)입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>신용대출이 1억 원 이하면 스트레스 DSR이 없나요?</summary>
+            <div>
+              <p>스트레스 금리는 붙지 않지만 DSR은 그대로 적용됩니다. 신용대출 원리금이 연소득 대비 40%(은행권)를 넘으면 한도가 제한됩니다. 1억 원 이하라는 이유로 DSR 심사가 면제되는 것은 아닙니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>지방 0.75%는 언제까지인가요?</summary>
+            <div>
+              <p>2026년 12월 31일까지입니다. 2027년 1월 1일부터 산정값 1.5%와 3단계 비율로 전환할 예정이지만, 12월 재산정 결과와 유예 연장 여부에 따라 달라질 수 있습니다. 2027년 실행 계획이 있다면 금융위원회 공고를 확인하세요.</p>
+            </div>
+          </details>
+          <details>
+            <summary>DSR 한도만 맞으면 대출이 나오나요?</summary>
+            <div>
+              <p>아닙니다. DSR, LTV, DTI, 가격대별 상한, 신용도, 소득 증빙을 모두 통과해야 합니다. DSR은 여러 기준 중 하나이고, 실제 한도는 가장 작은 값으로 정해집니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <p><strong>내 소득과 금리로 한도를 확인하세요</strong><br>금액·금리·기간을 넣으면 월 납입액과 총이자를 바로 계산합니다. DSR 40%의 연 상환액과 비교해 보세요.</p>
+          <a class="btn btn-primary" href="../calculators/loan-interest.html">대출 이자 계산하기</a>
+        </div>
+
+        <div class="notice plain">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <p><strong>자료 기준</strong> — 금융위원회 「3단계 스트레스 DSR 행정지도 변경시행」(공고 제2026-362호, 2026년 7월 1일 시행), 은행업감독규정, 한국은행 예금은행 가계대출 신규취급 가중평균금리를 기준으로 2026년 12월 13일에 작성했습니다. 한도 예시는 원리금균등분할상환·거치기간 없음·기존 대출 금리 변동 없음을 가정한 값이며, 실제 한도는 금융기관의 심사 결과에 따릅니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">이어서 보면 좋은 글</h2>
+        <div class="grid grid-3">
+          <a class="calc-card" href="../calculators/loan-interest.html">
+            <span class="icon" aria-hidden="true">🏦</span>
+            <h3>대출 이자 비교 계산기</h3>
+            <p>세 상환방식의 월 납입액과 총이자</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/acquisition-tax.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <h3>주택 취득세 계산기</h3>
+            <p>대출과 함께 필요한 자기자금</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../guides/salary-2026-deductions.html">
+            <span class="icon" aria-hidden="true">🧾</span>
+            <h3>4대보험과 실수령액</h3>
+            <p>DSR이 보는 '연소득'의 기준</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>계산키트</h3>
+          <p>부동산·세금·대출·급여 계산을 한곳에 모은 무료 계산기 허브입니다. 모든 계산은 브라우저에서만 이루어지고 입력값은 서버로 전송되지 않습니다.</p>
+          <p style="color:#8fa6c4">기준일 2026년 12월</p>
+        </div>
+        <div>
+          <h3>계산기</h3>
+          <ul class="footer-links">
+            <li><a href="../calculators/capital-gains-tax.html">양도소득세</a></li>
+            <li><a href="../calculators/brokerage-fee.html">중개보수(복비)</a></li>
+            <li><a href="../calculators/loan-interest.html">대출 이자</a></li>
+            <li><a href="../calculators/stock-averaging.html">주식 평단가</a></li>
+            <li><a href="../calculators/salary-net.html">연봉 실수령액</a></li>
+            <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
+            <li><a href="../calculators/subscription-score.html">청약가점</a></li>
+            <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>사이트</h3>
+          <ul class="footer-links">
+            <li><a href="../guides/index.html">가이드 모음</a></li>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>알림</h3>
+          <p>계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 신고·계약 전에는 관계 기관과 전문가의 확인을 받으세요.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        계산키트는 세무·법률 대리 서비스를 제공하지 않습니다. 본 사이트의 계산 결과와 콘텐츠를 근거로 한 의사를 결정할 때 발생할 수 있는 손해에 대해 사이트 운영자는 책임을 지지 않으며, 최종 판단과 신고 의무는 이용자에게 있습니다.
+      </p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
+        <span>문의: asas907595@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

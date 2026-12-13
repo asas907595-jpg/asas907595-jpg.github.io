@@ -17,10 +17,25 @@ asas907595-jpg.github.io/
 ├── 404.html                          없는 페이지 안내
 ├── calculators/
 │   ├── capital-gains-tax.html        부동산 양도소득세 계산기
+│   ├── acquisition-tax.html          주택 취득세 계산기
 │   ├── brokerage-fee.html            부동산 중개보수(복비) 계산기
 │   ├── loan-interest.html            대출 이자 & 상환방식 비교 계산기
 │   ├── stock-averaging.html          주식 물타기(평단가) & 목표 수익률 계산기
-│   └── salary-net.html               연봉 실수령액 계산기
+│   ├── salary-net.html               연봉 실수령액 계산기
+│   ├── severance-pay.html            퇴직금 계산기
+│   └── subscription-score.html       청약가점 계산기
+├── guides/
+│   ├── index.html                    가이드 허브 (10편)
+│   ├── capital-gains-tax-2026.html   1세대 1주택 비과세와 일시적 2주택
+│   ├── loan-repayment-comparison.html 상환방식별 총이자 비교
+│   ├── severance-and-irp-tax.html    퇴직금과 IRP 세금
+│   ├── salary-2026-deductions.html   4대보험과 연봉별 실수령액
+│   ├── subscription-strategy-2026.html 청약가점 84점 전략
+│   ├── dsr-stress-loan-limit.html    2026년 스트레스 DSR과 대출 한도
+│   ├── acquisition-tax-exemption-2026.html 생애최초 취득세 감면
+│   ├── brokerage-fee-negotiation-guide.html 중개보수 상한요율과 협의
+│   ├── stock-averaging-and-tax-2026.html 물타기 손익분기와 거래세
+│   └── year-end-tax-settlement-2026.html 연말정산 환급 구조
 ├── css/
 │   └── style.css                     공통 스타일 (모바일 우선 반응형)
 ├── js/
