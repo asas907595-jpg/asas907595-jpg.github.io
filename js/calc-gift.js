@@ -298,8 +298,8 @@
           ["세율 적용", (r.taxBase > 0 ? (r.rate * 100).toFixed(0) + "%" : "—") + (r.progressive ? " − " + money(r.progressive) : "")],
           ["산출세액", money(r.calculatedTax)],
           ["세대생략 할증", r.generationSkip ? money(r.surcharge) : "0원"],
-          ["신고세액공제 3%", "-" + money(r.filingCredit)],
-          ["기납부세액 공제", "-" + money(r.priorCredit)],
+          ["신고세액공제 3%", (r.filingCredit > 0 ? "-" : "") + money(r.filingCredit)],
+          ["기납부세액 공제", (r.priorCredit > 0 ? "-" : "") + money(r.priorCredit)],
           ["납부할 세액", money(r.totalTax)]
         ];
         steps.forEach(function (row, i) {
