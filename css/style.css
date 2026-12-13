@@ -1288,3 +1288,40 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- 점수 막대 (청약가점) ---------- */
+
+.score-bars {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 4px;
+}
+
+.score-bar-row {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: .78rem;
+  color: var(--muted);
+}
+
+.score-bar-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.score-bar-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: width .25s ease;
+}
+
+.score-bar-fill.is-dependent { background: #7c3aed; }
+.score-bar-fill.is-bond { background: var(--green); }

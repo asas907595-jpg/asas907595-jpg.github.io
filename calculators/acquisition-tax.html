@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주택 취득세 계산기 (2026년 세율·생애최초 감면) | 계산키트</title>
+  <meta name="description" content="취득가액과 주택 수, 조정대상지역 여부, 전용면적 85㎡ 초과 여부, 생애최초 감면 여부를 넣으면 취득세·지방교육세·농어촌특별세와 합계를 계산합니다. 2026년 세율표와 감면 조건 정리.">
+  <meta name="keywords" content="취득세 계산기, 주택 취득세, 지방교육세, 농어촌특별세, 생애최초 취득세 감면, 다주택 취득세">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/calculators/acquisition-tax.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="계산키트">
+  <meta property="og:title" content="주택 취득세 계산기 (2026년 기준)">
+  <meta property="og:description" content="취득세·지방교육세·농어촌특별세를 한 번에 계산하고 다주택 중과세율을 확인합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/acquisition-tax.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/calc-acquisition.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "주택 취득세 계산기",
+    "url": "https://asas907595-jpg.github.io/calculators/acquisition-tax.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "모든 웹 브라우저",
+    "inLanguage": "ko",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "취득가액·주택 수·조정대상지역 여부·전용면적·생애최초 감면 여부를 입력해 취득세, 지방교육세, 농어촌특별세를 계산합니다."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "6억 원 집을 사면 취득세는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1주택자이고 6억 원 이하이면 취득세 1%(600만 원), 지방교육세 0.1%(60만 원)로 합계 660만 원입니다. 전용면적이 85㎡를 넘으면 농어촌특별세 0.2%(120만 원)가 더해져 780만 원이 됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "조정대상지역 2주택이면 세율이 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "조정대상지역에서 2주택이 되면 취득세율이 8%입니다. 여기에 지방교육세 0.4%가 붙고, 85㎡ 초과라면 농어촌특별세 0.6%가 더해집니다. 10억 원 주택이면 취득세 8,000만 원, 지방교육세 400만 원, 농특세 600만 원으로 합계 9,000만 원입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "생애최초 취득세 감면은 얼마까지 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "본인과 배우자가 주택을 소유한 적 없는 사람이 취득당시가액 12억 원 이하 주택을 유상 취득하면 산출 취득세에서 200만 원을 공제합니다. 전용 60㎡ 이하이면서 3억 원(수도권 6억 원) 이하인 비아파트 공동주택·도시형 생활주택과 인구감소지역 주택은 300만 원 한도입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "취득세는 언제까지 내야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "취득일부터 60일 안에 관할 지방자치단체에 신고하고 납부해야 합니다. 기한을 넘기면 무신고가산세와 납부지연가산세가 붙습니다. 잔금일과 등기접수일 중 빠른 날을 취득일로 봅니다." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867"
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="계산키트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 7.5h8M8 11.5h3M8 15.5h3M14.5 11.8v3.4M12.8 13.5h3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>계산키트 <small>GYESANKIT</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="bars" aria-hidden="true"><span></span></span> 메뉴
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../calculators/capital-gains-tax.html">양도세</a>
+        <a href="../calculators/brokerage-fee.html">중개보수</a>
+        <a href="../calculators/loan-interest.html">대출이자</a>
+        <a href="../calculators/stock-averaging.html">평단가</a>
+        <a href="../calculators/salary-net.html">실수령액</a>
+        <a href="../guides/index.html">가이드</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../index.html#calculators">부동산·세금</a></li>
+          <li aria-current="page">주택 취득세 계산기</li>
+        </ol>
+      </nav>
+      <h1>주택 취득세 계산기</h1>
+      <p>집을 사면 취득세만 내는 것이 아닙니다. 지방교육세가 함께 붙고, 전용면적 85㎡를 넘으면 농어촌특별세까지 더해집니다. 취득가액과 주택 수, 조정대상지역 여부를 넣으면 세 목별 금액과 합계를 한 번에 확인할 수 있습니다.</p>
+      <span class="updated">2026년 12월 기준 · 지방세법 제11조·제13조의2</span>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+
+      <section class="calc-shell" aria-labelledby="calc-title">
+        <div class="calc-shell-head">
+          <h2 id="calc-title">내 조건으로 계산하기</h2>
+          <p class="hint">개인 유상취득(매매) 기준입니다. 금액은 원 단위로 입력하세요.</p>
+        </div>
+        <div class="calc-body">
+          <form id="acq-form" class="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="acq-price">취득가액</label>
+                <p class="help">실거래가(매매가). 취득당시가액 기준입니다</p>
+                <div class="input-wrap">
+                  <input class="input" id="acq-price" name="price" type="text" inputmode="numeric" data-money placeholder="예: 700,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="acq-houses">취득 후 주택 수</label>
+                <p class="help">세대 전체 기준(분양권·입주권 포함)</p>
+                <select class="input" id="acq-houses" name="houses">
+                  <option value="1">1주택</option>
+                  <option value="2">2주택</option>
+                  <option value="3">3주택</option>
+                  <option value="4">4주택 이상</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="acq-area">전용면적</label>
+                <p class="help">85㎡ 초과면 농어촌특별세 대상</p>
+                <select class="input" id="acq-area" name="area">
+                  <option value="under">85㎡ 이하</option>
+                  <option value="over">85㎡ 초과</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="acq-adjusted">
+                  <input type="checkbox" id="acq-adjusted" name="adjusted">
+                  <span>취득하는 주택이 <strong>조정대상지역</strong>에 있습니다 (2주택 이상이면 중과세율)</span>
+                </label>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="acq-first">
+                  <input type="checkbox" id="acq-first" name="first">
+                  <span><strong>생애최초</strong> 주택 취득입니다 (본인·배우자 모두 주택 소유 이력 없음, 12억 원 이하)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">계산하기</button>
+              <button class="btn" type="reset">초기화</button>
+              <button class="btn" type="button" data-copy-link>결과 링크 복사</button>
+              <p class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="calc-result-wrap" aria-live="polite">
+            <div class="result-head">
+              <h3>총 납부 세액</h3>
+              <span class="stamp">2026년 현행법 기준</span>
+            </div>
+            <div class="big-result" id="acq-result-box">
+              <p class="label">취득세 + 지방교육세 + 농어촌특별세</p>
+              <p class="value"><span id="acq-total">—</span> <small>원</small></p>
+              <p class="sub" id="acq-total-sub">취득가액을 입력하면 예상 세액이 계산됩니다.</p>
+            </div>
+            <ul class="pill-row">
+              <li><span class="pill neutral" id="acq-badge">입력 대기</span></li>
+            </ul>
+            <ul class="result-list">
+              <li><span class="k">적용 취득세율 <em id="acq-rate-label">—</em></span><span class="v" id="acq-rate">—</span></li>
+              <li><span class="k">취득세 (취득가액 × 세율)</span><span class="v" id="acq-tax">—</span></li>
+              <li><span class="k">지방교육세율 <em>취득세율의 10%, 최대 0.4%</em></span><span class="v" id="acq-edu-rate">—</span></li>
+              <li><span class="k">지방교육세</span><span class="v" id="acq-edu">—</span></li>
+              <li><span class="k">농어촌특별세율 <em>85㎡ 초과</em></span><span class="v" id="acq-rural-rate">—</span></li>
+              <li><span class="k">농어촌특별세</span><span class="v" id="acq-rural">—</span></li>
+              <li><span class="k">생애최초 감면</span><span class="v" id="acq-exemption">—</span></li>
+              <li class="is-total"><span class="k">감면 반영 후 취득세</span><span class="v" id="acq-net">—</span></li>
+              <li class="is-sub"><span class="k">실효세율 (총세액 ÷ 취득가액)</span><span class="v" id="acq-effective">—</span></li>
+            </ul>
+            <div class="result-note" id="acq-note"></div>
+            <p class="result-note text-muted" id="acq-summary"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <article class="prose">
+        <h2>취득세는 혼자 오지 않습니다</h2>
+        <p>
+          부동산을 사면 취득세를 내고, 그 옆에 지방교육세가 붙습니다. 주택 전용면적이 85㎡(국민주택 규모)를 넘으면 농어촌특별세까지 더해집니다. 세 가지를 따로 계산해 더하면 실제 납부할 금액이 됩니다. 취득세율은 ①주택 수 ②조정대상지역 여부 ③취득가액 ④전용면적에 따라 달라지므로, 같은 가격의 집이라도 세대 상황에 따라 세금이 몇 배씩 차이 납니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>주택 취득세율 (2026년 기준, 개인 유상취득)</caption>
+            <thead>
+              <tr><th scope="col">주택 수</th><th scope="col">조정대상지역</th><th scope="col">비조정대상지역</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1주택</td><td>1~3%</td><td>1~3%</td></tr>
+              <tr><td>2주택</td><td>8%</td><td>1~3%</td></tr>
+              <tr><td>3주택</td><td>12%</td><td>8%</td></tr>
+              <tr><td>4주택 이상</td><td>12%</td><td>12%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">1~3%는 취득가액 6억 원 이하 1%, 6억 초과~9억 이하 1~3%, 9억 초과 3%를 뜻합니다. 근거: 지방세법 제11조제1항제8호, 제13조의2.</p>
+
+        <h2>6억~9억 구간은 세율이 미끄러집니다</h2>
+        <p>
+          취득가액이 6억 원을 넘고 9억 원 이하이면 1%와 3% 사이에서 가액에 비례해 세율이 올라갑니다. 공식은 <strong>(취득가액 × 2 ÷ 3억 − 3) × 1/100</strong>입니다. 6억 원이면 1%, 7억 5천만 원이면 2%, 9억 원이면 3%가 됩니다. 이 구간에서는 1억 원이 늘어날 때마다 세율이 0.67%p씩 올라 세금이 가파르게 증가합니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>취득가액별 1주택 세율과 총 부담(85㎡ 이하 기준)</caption>
+            <thead>
+              <tr><th scope="col">취득가액</th><th scope="col">취득세율</th><th scope="col">취득세</th><th scope="col">지방교육세</th><th scope="col">합계</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5억 원</td><td>1%</td><td>500만 원</td><td>50만 원</td><td>550만 원</td></tr>
+              <tr><td>7억 원</td><td>1.6667%</td><td>1,166만 6,666원</td><td>116만 6,666원</td><td>1,283만 3,332원</td></tr>
+              <tr><td>9억 원</td><td>3%</td><td>2,700만 원</td><td>270만 원</td><td>2,970만 원</td></tr>
+              <tr><td>12억 원</td><td>3%</td><td>3,600만 원</td><td>360만 원</td><td>3,960만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">85㎡를 넘으면 위 합계에 농어촌특별세(1~3% 구간은 취득가액의 0.2%)가 더해집니다.</p>
+
+        <h2>다주택 중과: 2주택 8%, 3주택 12%</h2>
+        <p>
+          조정대상지역에서 2주택이 되면 취득세율이 8%로 뛰고, 3주택 이상은 12%가 됩니다. 비조정대상지역은 2주택까지 1~3%, 3주택 8%, 4주택 이상 12%입니다. 문제는 6억 원 이하 저가 주택도 중과 대상이면 1%가 아니라 8%가 적용된다는 점입니다. 5억 원 아파트를 조정대상지역에서 두 번째로 사면 취득세만 4,000만 원입니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>10억 원 주택 취득 시 세목별 부담 (85㎡ 초과)</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">취득세</th><th scope="col">지방교육세</th><th scope="col">농어촌특별세</th><th scope="col">합계</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1주택 (일반세율 3%)</td><td>3,000만 원</td><td>300만 원</td><td>200만 원</td><td>3,500만 원</td></tr>
+              <tr><td>2주택 조정대상지역 (8%)</td><td>8,000만 원</td><td>400만 원</td><td>600만 원</td><td>9,000만 원</td></tr>
+              <tr><td>3주택 조정대상지역 (12%)</td><td>1억 2,000만 원</td><td>400만 원</td><td>1,000만 원</td><td>1억 3,400만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          일시적 2주택으로 인정되면 3년 안에 종전 주택을 처분하는 조건으로 1주택으로 보아 일반세율을 적용받습니다. 이사·직장 이동 등 부득이한 사유가 있어야 하고, 기한을 넘기면 중과세율과의 차액을 추징당합니다. 분양권·입주권·주거용 오피스텔도 주택 수에 포함될 수 있으니 취득 전에 세대 주택 수를 정확히 세어야 합니다.
+        </p>
+
+        <h2>생애최초 감면: 200만 원, 조건 맞으면 300만 원</h2>
+        <p>
+          본인과 배우자가 주택을 소유한 적이 없는 사람이 실거주 목적으로 취득당시가액 12억 원 이하 주택을 유상 취득하면, 산출된 취득세에서 일정 금액을 공제합니다. 감면 대상이면 다주택 중과세율을 적용하지 않고 일반세율로 계산한 뒤 감면합니다. 2028년 12월 31일 취득분까지 적용됩니다.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <caption>생애최초 취득세 감면 한도 (지방세특례제한법 제36조의3)</caption>
+            <thead>
+              <tr><th scope="col">대상</th><th scope="col">한도</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>그 밖의 12억 원 이하 주택(아파트 포함)</td><td>200만 원</td></tr>
+              <tr><td>전용 60㎡ 이하 + 3억 원(수도권 6억 원) 이하 공동주택(아파트 제외)·도시형 생활주택</td><td>300만 원</td></tr>
+              <tr><td>인구감소지역 주택</td><td>300만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          5억 원 아파트를 생애최초로 사면 취득세 500만 원에서 200만 원을 빼 300만 원, 여기에 지방교육세 50만 원을 더해 350만 원을 냅니다. 산출세액이 200만 원보다 적으면 전액 면제됩니다. 감면받은 뒤 3년 안에 그 집을 팔거나 증여하거나 임대하면 감면액을 추징하니, 단기 매매 계획이 있다면 감면을 받지 않는 편이 나을 수 있습니다.
+        </p>
+
+        <h2>지방교육세와 농어촌특별세</h2>
+        <ul>
+          <li><strong>지방교육세</strong> — 취득세율의 10%를 적용하되 0.4%를 넘지 않습니다. 1%면 0.1%, 3%면 0.3%, 8%·12%는 0.4%입니다.</li>
+          <li><strong>농어촌특별세</strong> — 전용면적 85㎡ 초과 주택에만 붙습니다. 취득세율이 2% 이하이면 0.2%, 2%를 넘으면 (취득세율 − 2%p)의 10%를 적용해 8%는 0.6%, 12%는 1.0%입니다.</li>
+          <li><strong>감면은 취득세만</strong> — 생애최초 감면은 취득세에서만 빠지고, 지방교육세와 농어촌특별세는 감면 전 취득세를 기준으로 계산합니다.</li>
+        </ul>
+
+        <h2>납부 기한과 가산세</h2>
+        <p>
+          취득세는 취득일부터 60일 안에 신고·납부해야 합니다. 취득일은 잔금 청산일과 등기접수일 중 빠른 날입니다. 기한을 넘기면 무신고가산세(세액의 20%, 단순 무신고는 10%)와 납부지연가산세(연 8% 수준)가 붙습니다. 잔금일을 늦추거나 등기를 미루는 방식으로 취득일을 피할 수는 없으니, 잔금 일정이 잡히면 세금을 함께 준비하는 것이 안전합니다.
+        </p>
+
+        <h2>이 계산기가 반영하지 않는 것</h2>
+        <ul>
+          <li>상속·증여·원시취득(신축), 법인 취득, 토지·상가·오피스텔 취득</li>
+          <li>지방자치단체 조례에 따른 세율 감면(무주택자 소형주택, 다자녀 가구 등)</li>
+          <li>출산·양육 취득세 감면(2024년 이후 출생 자녀가 있는 경우 별도 한도)</li>
+          <li>부담부증여, 신탁 등기, 공유 지분 취득처럼 취득 원인이 복잡한 거래</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>6억 원 집을 사면 취득세는 얼마인가요?</summary>
+            <div>
+              <p>1주택자이고 6억 원 이하이면 취득세 1%(600만 원), 지방교육세 0.1%(60만 원)로 합계 660만 원입니다. 전용면적이 85㎡를 넘으면 농어촌특별세 0.2%(120만 원)가 더해져 780만 원이 됩니다. 같은 6억 원이라도 조정대상지역 2주택이면 취득세율이 8%로 올라 4,800만 원, 지방교육세 400만 원, 농특세 600만 원으로 5,800만 원이 됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>조정대상지역 2주택이면 세율이 얼마인가요?</summary>
+            <div>
+              <p>조정대상지역에서 2주택이 되면 취득세율이 8%입니다. 여기에 지방교육세 0.4%가 붙고, 85㎡ 초과라면 농어촌특별세 0.6%가 더해집니다. 10억 원 주택이면 취득세 8,000만 원, 지방교육세 400만 원, 농특세 600만 원으로 합계 9,000만 원입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>생애최초 취득세 감면은 얼마까지 되나요?</summary>
+            <div>
+              <p>본인과 배우자가 주택을 소유한 적 없는 사람이 취득당시가액 12억 원 이하 주택을 유상 취득하면 산출 취득세에서 200만 원을 공제합니다. 전용 60㎡ 이하이면서 3억 원(수도권 6억 원) 이하인 비아파트 공동주택·도시형 생활주택과 인구감소지역 주택은 300만 원 한도입니다. 산출세액이 한도보다 적으면 전액 면제됩니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>취득세는 언제까지 내야 하나요?</summary>
+            <div>
+              <p>취득일부터 60일 안에 관할 지방자치단체에 신고하고 납부해야 합니다. 잔금 청산일과 등기접수일 중 빠른 날이 취득일입니다. 기한을 넘기면 무신고가산세와 납부지연가산세가 붙으므로, 잔금 일정이 정해지면 세액을 미리 계산해 두는 것이 좋습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>85㎡ 이하면 농어촌특별세를 안 내나요?</summary>
+            <div>
+              <p>네. 농어촌특별세는 전용면적 85㎡(국민주택 규모)를 초과하는 주택을 취득할 때만 부과됩니다. 85㎡ 이하라면 다주택 중과 대상이어도 농특세는 붙지 않고, 취득세와 지방교육세만 냅니다. 발코니 확장 면적은 전용면적에 포함되지 않으므로 등기부의 전용면적으로 판단합니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <p><strong>매도할 때 세금도 함께 확인하세요</strong><br>취득세를 냈다고 끝이 아닙니다. 팔 때 양도소득세가 붙습니다.</p>
+          <a class="btn btn-primary" href="../calculators/capital-gains-tax.html">양도소득세 계산하기</a>
+        </div>
+
+        <div class="notice plain">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <p><strong>자료 기준</strong> — 지방세법 제10조의3·제11조·제13조의2, 지방세법 시행령, 지방세특례제한법 제36조의3, 행정안전부·서울시 ETAX 취득세 세액계산표를 참고해 2026년 12월 13일에 작성했습니다. 실제 세액은 취득 원인, 세대 구성, 지자체 조례에 따라 달라질 수 있으므로 신고 전 위택스·관할 구청에서 확인하세요.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">함께 보면 좋은 계산기</h2>
+        <div class="grid grid-3">
+          <a class="calc-card" href="../calculators/capital-gains-tax.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <h3>양도소득세 계산기</h3>
+            <p>팔 때 내는 세금과 장특공제를 계산합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/brokerage-fee.html">
+            <span class="icon" aria-hidden="true">🤝</span>
+            <h3>중개보수(복비) 계산기</h3>
+            <p>계약 전 법정 상한요율과 한도액을 확인합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/subscription-score.html">
+            <span class="icon" aria-hidden="true">📋</span>
+            <h3>청약가점 계산기</h3>
+            <p>청약 전 84점 만점 가점을 확인합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>계산키트</h3>
+          <p>부동산·세금·대출·급여 계산을 한곳에 모은 무료 계산기 허브입니다. 모든 계산은 브라우저에서만 이루어지고 입력값은 서버로 전송되지 않습니다.</p>
+          <p style="color:#8fa6c4">기준일 2026년 12월</p>
+        </div>
+        <div>
+          <h3>계산기</h3>
+          <ul class="footer-links">
+            <li><a href="../calculators/capital-gains-tax.html">양도소득세</a></li>
+            <li><a href="../calculators/brokerage-fee.html">중개보수(복비)</a></li>
+            <li><a href="../calculators/loan-interest.html">대출 이자</a></li>
+            <li><a href="../calculators/stock-averaging.html">주식 평단가</a></li>
+            <li><a href="../calculators/salary-net.html">연봉 실수령액</a></li>
+            <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
+            <li><a href="../calculators/subscription-score.html">청약가점</a></li>
+            <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>사이트</h3>
+          <ul class="footer-links">
+            <li><a href="../guides/index.html">가이드 모음</a></li>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>알림</h3>
+          <p>계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 신고·계약 전에는 관계 기관과 전문가의 확인을 받으세요.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        계산키트는 세무·법률 대리 서비스를 제공하지 않습니다. 본 사이트의 계산 결과와 콘텐츠를 근거로 한 의사를 결정할 때 발생할 수 있는 손해에 대해 사이트 운영자는 책임을 지지 않으며, 최종 판단과 신고 의무는 이용자에게 있습니다.
+      </p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
+        <span>문의: asas907595@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

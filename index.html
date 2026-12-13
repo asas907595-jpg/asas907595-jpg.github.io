@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>계산키트 | 양도세·복비·대출이자·평단가·실수령액 계산기</title>
-  <meta name="description" content="부동산 양도소득세, 중개보수(복비), 대출 이자, 주식 평단가, 연봉 실수령액을 2026년 기준 요율로 계산하는 무료 계산기 모음. 입력값은 브라우저에서만 계산됩니다.">
-  <meta name="keywords" content="양도소득세 계산기, 중개보수 계산기, 복비 계산기, 대출이자 계산기, 물타기 계산기, 평단가 계산기, 연봉 실수령액">
+  <title>계산키트 | 양도세·취득세·퇴직금·청약가점·대출이자 계산기</title>
+  <meta name="description" content="부동산 양도소득세·취득세·중개보수(복비), 대출 이자, 퇴직금, 청약가점, 연봉 실수령액을 2026년 기준 요율로 계산하는 무료 계산기 8종과 심층 가이드 5편. 입력값은 브라우저에서만 계산됩니다.">
+  <meta name="keywords" content="양도소득세 계산기, 취득세 계산기, 퇴직금 계산기, 청약가점 계산기, 중개보수 계산기, 복비 계산기, 대출이자 계산기, 물타기 계산기, 연봉 실수령액">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b1b33">
   <link rel="canonical" href="https://asas907595-jpg.github.io/">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="계산키트">
   <meta property="og:title" content="계산키트 | 생활·금융 계산기 허브">
-  <meta property="og:description" content="양도세·복비·대출이자·평단가·실수령액을 2026년 기준으로 바로 계산하세요.">
+  <meta property="og:description" content="양도세·취득세·퇴직금·청약가점·대출이자·실수령액을 2026년 기준으로 바로 계산하세요.">
   <meta property="og:url" content="https://asas907595-jpg.github.io/">
   <meta property="og:locale" content="ko_KR">
   <link rel="stylesheet" href="./css/style.css">
@@ -45,6 +45,7 @@
         <a href="./calculators/loan-interest.html">대출이자</a>
         <a href="./calculators/stock-averaging.html">평단가</a>
         <a href="./calculators/salary-net.html">실수령액</a>
+        <a href="./guides/index.html">가이드</a>
         <a href="./about.html">소개</a>
         <a href="./contact.html">문의</a>
       </nav>
@@ -131,6 +132,12 @@
             <p>주택·오피스텔·상가, 매매·전세·월세별 상한요율을 적용합니다. 월세는 보증금+월세×100으로 환산하고 부가세까지 표시합니다.</p>
             <span class="arrow">계산하기 →</span>
           </a>
+          <a class="calc-card" href="./calculators/acquisition-tax.html">
+            <span class="icon" aria-hidden="true">🧾</span>
+            <h3>주택 취득세 계산기</h3>
+            <p>취득가액·주택 수·조정대상지역·전용면적·생애최초 감면 여부로 취득세, 지방교육세, 농어촌특별세를 계산합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
         </div>
 
         <h3>대출 · 급여</h3>
@@ -147,6 +154,12 @@
             <p>국민연금·건강보험·장기요양·고용보험과 소득세·지방소득세를 빼고 월 실수령액을 계산합니다. 비과세 식대와 부양가족·자녀 수도 반영됩니다.</p>
             <span class="arrow">계산하기 →</span>
           </a>
+          <a class="calc-card" href="./calculators/severance-pay.html">
+            <span class="icon" aria-hidden="true">📄</span>
+            <h3>퇴직금 계산기</h3>
+            <p>입사일·퇴사일·최근 3개월 급여·상여금으로 재직일수, 1일 평균임금, 예상 퇴직금과 퇴직소득세까지 계산합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
         </div>
 
         <h3>주식 · 투자</h3>
@@ -157,17 +170,68 @@
             <p>추가 매수 후 새 평균단가와 손익분기점, 목표가 도달 시 실현 손익을 계산합니다. 매도 비용까지 반영해 실제 본전 가격을 알려줍니다.</p>
             <span class="arrow">계산하기 →</span>
           </a>
-          <div class="calc-card" style="cursor:default">
-            <span class="icon" aria-hidden="true">🧾</span>
-            <span class="tag">준비 중</span>
-            <h3>청약 가점 계산기</h3>
-            <p>무주택 기간·부양가족 수·통장 기간으로 84점 만점 가점을 계산하는 계산기를 준비하고 있습니다.</p>
-            <span class="arrow text-muted">2027년 공개 예정</span>
-          </div>
+          <a class="calc-card" href="./calculators/subscription-score.html">
+            <span class="icon" aria-hidden="true">📋</span>
+            <h3>청약가점 계산기</h3>
+            <p>무주택기간 32점, 부양가족 35점, 청약통장 가입기간 17점으로 84점 만점 가점을 계산합니다. 배우자 통장 50% 합산도 반영됩니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
         </div>
       </section>
 
       <div class="ad-slot rectangle" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <section class="section" aria-labelledby="guides-title">
+        <div class="section-head">
+          <div>
+            <h2 id="guides-title">심층 가이드 5편</h2>
+            <p>계산기가 숫자를 보여 준다면, 가이드는 그 숫자가 나온 이유를 설명합니다.</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <a class="calc-card" href="./guides/capital-gains-tax-2026.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <span class="tag">부동산·세금</span>
+            <h3>1세대 1주택 비과세와 일시적 2주택</h3>
+            <p>보유 2년·거주 2년·12억 원, 고가주택 부분과세와 3년 처분기한, 장특공제 80%까지.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+          <a class="calc-card" href="./guides/loan-repayment-comparison.html">
+            <span class="icon" aria-hidden="true">🏦</span>
+            <span class="tag">대출</span>
+            <h3>원리금균등 vs 원금균등 vs 만기일시</h3>
+            <p>같은 3억·4.5%·30년인데 총이자가 2억 원 가까이 차이 나는 이유.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+          <a class="calc-card" href="./guides/severance-and-irp-tax.html">
+            <span class="icon" aria-hidden="true">💼</span>
+            <span class="tag">퇴직·연금</span>
+            <h3>퇴직금 일시금 vs IRP 연금</h3>
+            <p>연금 수령 연차별 30·40·50% 감면과 중도해지 16.5%의 함정.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+          <a class="calc-card" href="./guides/salary-2026-deductions.html">
+            <span class="icon" aria-hidden="true">🧾</span>
+            <span class="tag">급여·세금</span>
+            <h3>2026년 4대보험과 연봉별 실수령액</h3>
+            <p>국민연금 4.75%, 건강보험 3.595%가 월급에서 빠지는 순서와 금액.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+          <a class="calc-card" href="./guides/subscription-strategy-2026.html">
+            <span class="icon" aria-hidden="true">📋</span>
+            <span class="tag">청약</span>
+            <h3>청약가점 84점 계산법과 특별공급 전략</h3>
+            <p>무주택기간 기산일, 부양가족 3년 요건, 배우자 통장 합산, 신생아 특별공급까지.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+          <a class="calc-card" href="./guides/index.html">
+            <span class="icon" aria-hidden="true">📚</span>
+            <h3>가이드 전체 보기</h3>
+            <p>다섯 편을 어떤 순서로 읽으면 좋을지, 기준일과 근거 법령을 함께 안내합니다.</p>
+            <span class="arrow">가이드 모음 →</span>
+          </a>
+        </div>
+      </section>
 
       <section class="section" aria-labelledby="how-title">
         <div class="section-head">
@@ -214,10 +278,12 @@
           </div>
         </div>
         <ul class="kv-list">
+          <li><span class="k">2026년 12월 13일</span><span class="v">계산기 3종 추가 — 퇴직금·청약가점·주택 취득세 공개(총 8종)</span></li>
+          <li><span class="k">2026년 12월 13일</span><span class="v">심층 가이드 5편 공개 — 양도세·대출 상환·퇴직금 IRP·4대보험·청약가점</span></li>
           <li><span class="k">2026년 12월 13일</span><span class="v">계산키트 오픈 — 양도세·중개보수·대출이자·평단가·실수령액 5종 공개</span></li>
           <li><span class="k">2026년 12월 13일</span><span class="v">2026년 4대보험 요율(국민연금 4.75%, 건강보험 3.595%) 반영</span></li>
           <li><span class="k">2026년 12월 13일</span><span class="v">2026년 5월 10일 이후 조정대상지역 다주택 중과세 반영</span></li>
-          <li><span class="k">다음 업데이트</span><span class="v">청약 가점 계산기, 자동차세·재산세 계산기 순으로 추가 예정</span></li>
+          <li><span class="k">다음 업데이트</span><span class="v">자동차세·재산세 계산기, 연말정산 공제 가이드 순으로 추가 예정</span></li>
         </ul>
       </section>
 
@@ -279,11 +345,15 @@
             <li><a href="./calculators/loan-interest.html">대출 이자</a></li>
             <li><a href="./calculators/stock-averaging.html">주식 평단가</a></li>
             <li><a href="./calculators/salary-net.html">연봉 실수령액</a></li>
+            <li><a href="./calculators/severance-pay.html">퇴직금</a></li>
+            <li><a href="./calculators/subscription-score.html">청약가점</a></li>
+            <li><a href="./calculators/acquisition-tax.html">취득세</a></li>
           </ul>
         </div>
         <div>
           <h3>사이트</h3>
           <ul class="footer-links">
+            <li><a href="./guides/index.html">가이드 모음</a></li>
             <li><a href="./about.html">사이트 소개</a></li>
             <li><a href="./contact.html">문의하기</a></li>
             <li><a href="./privacy.html">개인정보처리방침</a></li>

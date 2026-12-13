@@ -36,6 +36,15 @@ PAGES = [
     "calculators/loan-interest.html",
     "calculators/stock-averaging.html",
     "calculators/salary-net.html",
+    "calculators/severance-pay.html",
+    "calculators/subscription-score.html",
+    "calculators/acquisition-tax.html",
+    "guides/index.html",
+    "guides/capital-gains-tax-2026.html",
+    "guides/loan-repayment-comparison.html",
+    "guides/severance-and-irp-tax.html",
+    "guides/salary-2026-deductions.html",
+    "guides/subscription-strategy-2026.html",
 ]
 
 CALC_PAGES = {
@@ -44,7 +53,35 @@ CALC_PAGES = {
     "calculators/loan-interest.html": "js/calc-loan.js",
     "calculators/stock-averaging.html": "js/calc-stock.js",
     "calculators/salary-net.html": "js/calc-salary.js",
+    "calculators/severance-pay.html": "js/calc-severance.js",
+    "calculators/subscription-score.html": "js/calc-subscription.js",
+    "calculators/acquisition-tax.html": "js/calc-acquisition.js",
 }
+
+DOM_NAMES = {
+    "calculators/capital-gains-tax.html": "cgt",
+    "calculators/brokerage-fee.html": "bf",
+    "calculators/loan-interest.html": "loan",
+    "calculators/stock-averaging.html": "stock",
+    "calculators/salary-net.html": "salary",
+    "calculators/severance-pay.html": "sev",
+    "calculators/subscription-score.html": "sub",
+    "calculators/acquisition-tax.html": "acq",
+}
+
+# 본문 분량 기준(공백 제외 글자 수)
+CONTENT_PAGES = list(CALC_PAGES.keys()) + [
+    "guides/index.html",
+    "guides/capital-gains-tax-2026.html",
+    "guides/loan-repayment-comparison.html",
+    "guides/severance-and-irp-tax.html",
+    "guides/salary-2026-deductions.html",
+    "guides/subscription-strategy-2026.html",
+]
+MIN_CONTENT_CHARS = 2500
+
+ADSENSE_CLIENT = "ca-pub-2724184968728867"
+ADS_TXT_LINE = "google.com, pub-2724184968728867, DIRECT, f08c47fec0942fa0"
 
 REQUIRED_ASSETS = [
     "css/style.css",
@@ -86,10 +123,13 @@ class PageParser(HTMLParser):
         self.tables = 0
         self.ad_slots = 0
         self.jsonld = []
+        self.body_text = []
         self._in_title = False
         self._title_buf = []
         self._script_type = None
         self._script_buf = []
+        self._in_body = False
+        self._skip_depth = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -121,6 +161,11 @@ class PageParser(HTMLParser):
             self.tables += 1
         if "ad-slot" in (a.get("class") or ""):
             self.ad_slots += 1
+        if tag == "body":
+            self._in_body = True
+        if tag in ("script", "style"):
+            if self._in_body:
+                self._skip_depth += 1
         if tag == "script":
             self._script_type = a.get("type")
             self._script_buf = []
@@ -134,12 +179,18 @@ class PageParser(HTMLParser):
                 self.jsonld.append("".join(self._script_buf).strip())
             self._script_type = None
             self._script_buf = []
+        if tag in ("script", "style") and self._skip_depth > 0:
+            self._skip_depth -= 1
+        if tag == "body":
+            self._in_body = False
 
     def handle_data(self, data):
         if self._in_title:
             self._title_buf.append(data)
         if self._script_type == "application/ld+json":
             self._script_buf.append(data)
+        if self._in_body and self._skip_depth == 0:
+            self.body_text.append(data)
 
 
 def resolve(page_rel, value):
@@ -215,8 +266,24 @@ def check_structure():
                 fail(f"{label}: canonical 없음")
             else:
                 expected = BASE_URL + BASE_PATH + "/" + ("" if page == "index.html" else page)
-                if parser.canonical[0] != expected:
+                dir_form = expected[: -len("index.html")] if page.endswith("/index.html") else None
+                if parser.canonical[0] != expected and parser.canonical[0] != dir_form:
                     fail(f"{label}: canonical 불일치 — {parser.canonical[0]} (기대 {expected})")
+
+            # AdSense 스크립트(게시자 ID) 포함 여부
+            if ADSENSE_CLIENT not in html:
+                fail(f"{label}: AdSense 스크립트({ADSENSE_CLIENT}) 없음")
+
+            # 상단 내비게이션에 가이드 링크 포함
+            if 'guides/index.html">가이드' not in html:
+                fail(f"{label}: 내비게이션에 가이드 링크 없음")
+
+        # 본문 분량(공백 제외)
+        if page in CONTENT_PAGES:
+            text = "".join(parser.body_text)
+            compact = re.sub(r"\s+", "", text)
+            if len(compact) < MIN_CONTENT_CHARS:
+                fail(f"{label}: 본문 {len(compact)}자 (기준 {MIN_CONTENT_CHARS}자 이상)")
 
         if parser.h1 != 1:
             fail(f"{label}: h1 개수 {parser.h1} (1개여야 함)")
@@ -284,14 +351,23 @@ def check_structure():
     if sitemap.exists():
         sm = sitemap.read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-        if len(locs) != len(PAGES) - 1:
-            warn(f"sitemap URL {len(locs)}개 (색인 대상 페이지 {len(PAGES) - 1}개)")
+        indexable = [p for p in PAGES if p != "404.html"]
+        if len(locs) != len(indexable):
+            fail(f"sitemap URL {len(locs)}개 (색인 대상 페이지 {len(indexable)}개)")
+        listed = set()
         for loc in locs:
             rel = loc.replace(BASE_URL + BASE_PATH + "/", "")
             if rel == "":
                 rel = "index.html"
+            elif rel.endswith("/"):
+                rel = rel + "index.html"
             if not (ROOT / rel).exists():
                 fail(f"sitemap: 존재하지 않는 URL {loc}")
+                continue
+            listed.add(rel)
+        for page in indexable:
+            if page not in listed:
+                fail(f"sitemap: {page} 누락")
         if "404.html" in sm:
             fail("sitemap: 404 페이지가 포함되어 있음")
 
@@ -305,6 +381,9 @@ def check_structure():
     ads = (ROOT / "ads.txt").read_text(encoding="utf-8") if (ROOT / "ads.txt").exists() else ""
     if "pub-" not in ads:
         warn("ads.txt: 게시자 ID 안내 없음")
+    active = [ln.strip() for ln in ads.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    if ADS_TXT_LINE not in active:
+        fail("ads.txt: 활성 레코드 누락 또는 형식 오류")
 
 
 def check_js():
@@ -327,7 +406,8 @@ var location = { protocol: "https:", search: "", pathname: "/", href: "" };
 var history = { replaceState: function () {} };
 """
     parts = [prelude]
-    for js in ["calc-capital-gains", "calc-brokerage", "calc-loan", "calc-stock", "calc-salary"]:
+    for js in ["calc-capital-gains", "calc-brokerage", "calc-loan", "calc-stock", "calc-salary",
+               "calc-severance", "calc-subscription", "calc-acquisition"]:
         parts.append((ROOT / "js" / (js + ".js")).read_text(encoding="utf-8"))
     parts.append((ROOT / "scripts" / "test_calculators.js").read_text(encoding="utf-8"))
 
@@ -358,13 +438,7 @@ def check_dom():
     test = (ROOT / "scripts" / "test_dom.js").read_text(encoding="utf-8")
 
     for page, js_rel in CALC_PAGES.items():
-        name = {
-            "calculators/capital-gains-tax.html": "cgt",
-            "calculators/brokerage-fee.html": "bf",
-            "calculators/loan-interest.html": "loan",
-            "calculators/stock-averaging.html": "stock",
-            "calculators/salary-net.html": "salary",
-        }[page]
+        name = DOM_NAMES[page]
         ids = IDS_BY_PAGE.get(page, [])
         prelude = "var PAGE_NAME = %s;\nvar PAGE_IDS = %s;\n" % (
             json.dumps(name), json.dumps(ids))

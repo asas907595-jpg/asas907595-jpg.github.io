@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>사이트 소개 | 계산키트</title>
-  <meta name="description" content="계산키트는 부동산·세금·대출·급여 계산기를 한곳에 모은 무료 계산기 사이트입니다. 계산 기준과 검증 방식, 편집 원칙, 광고 정책을 안내합니다.">
+  <meta name="description" content="계산키트는 부동산·세금·대출·급여 계산기 8종과 심층 가이드 5편을 제공하는 무료 계산기 사이트입니다. 계산 기준과 검증 방식, 편집 원칙, 광고 정책을 안내합니다.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#0b1b33">
   <link rel="canonical" href="https://asas907595-jpg.github.io/about.html">
@@ -43,6 +43,7 @@
         <a href="./calculators/loan-interest.html">대출이자</a>
         <a href="./calculators/stock-averaging.html">평단가</a>
         <a href="./calculators/salary-net.html">실수령액</a>
+        <a href="./guides/index.html">가이드</a>
         <a href="./about.html" aria-current="page">소개</a>
         <a href="./contact.html">문의</a>
       </nav>
@@ -81,6 +82,21 @@
           <li><span class="k">대출 이자</span><span class="v"><a href="./calculators/loan-interest.html">계산하기</a> — 원리금균등·원금균등·만기일시 비교</span></li>
           <li><span class="k">연봉 실수령액</span><span class="v"><a href="./calculators/salary-net.html">계산하기</a> — 2026년 4대보험·소득세 반영</span></li>
           <li><span class="k">주식 평단가(물타기)</span><span class="v"><a href="./calculators/stock-averaging.html">계산하기</a> — 새 평단, 손익분기, 목표 수익률</span></li>
+          <li><span class="k">퇴직금</span><span class="v"><a href="./calculators/severance-pay.html">계산하기</a> — 평균임금, 재직일수, 퇴직소득세</span></li>
+          <li><span class="k">청약가점</span><span class="v"><a href="./calculators/subscription-score.html">계산하기</a> — 무주택기간·부양가족·통장 84점</span></li>
+          <li><span class="k">주택 취득세</span><span class="v"><a href="./calculators/acquisition-tax.html">계산하기</a> — 취득세·지방교육세·농특세, 생애최초 감면</span></li>
+        </ul>
+
+        <h2>심층 가이드</h2>
+        <p>
+          계산기 옆에 두고 읽는 글 다섯 편을 <a href="./guides/index.html">가이드 모음</a>에 두었습니다. 요율과 계산 순서, 예외 조항을 법령 조문 순서대로 풀어 썼고, 글에 나오는 예시 금액은 사이트의 계산기로 그대로 재현됩니다.
+        </p>
+        <ul class="kv-list">
+          <li><span class="k">부동산·세금</span><span class="v"><a href="./guides/capital-gains-tax-2026.html">1세대 1주택 비과세와 일시적 2주택</a></span></li>
+          <li><span class="k">대출</span><span class="v"><a href="./guides/loan-repayment-comparison.html">원리금균등·원금균등·만기일시 비교</a></span></li>
+          <li><span class="k">퇴직·연금</span><span class="v"><a href="./guides/severance-and-irp-tax.html">퇴직금 일시금과 IRP 연금의 세금 차이</a></span></li>
+          <li><span class="k">급여·세금</span><span class="v"><a href="./guides/salary-2026-deductions.html">2026년 4대보험 요율과 연봉별 실수령액</a></span></li>
+          <li><span class="k">청약</span><span class="v"><a href="./guides/subscription-strategy-2026.html">청약가점 84점 계산법과 특별공급 전략</a></span></li>
         </ul>
 
         <h2>계산 기준과 검증 방식</h2>
@@ -100,7 +116,7 @@
           </li>
           <li>
             <strong>검증 스크립트로 확인합니다</strong>
-            알려진 사례로 계산 결과를 대조하고, 빈 입력·음수·0원·매우 큰 금액에서 오류가 나지 않는지 확인합니다.
+            계산 로직은 알려진 사례로 단위 테스트하고, 화면 연결은 실제 페이지의 요소 id와 대조하는 DOM 테스트로 확인합니다. 빈 입력·음수·0원·매우 큰 금액에서 오류가 나지 않는지도 함께 검사합니다.
           </li>
           <li>
             <strong>한계를 밝힙니다</strong>
@@ -136,8 +152,8 @@
 
         <h2>앞으로의 계획</h2>
         <ul>
-          <li>청약 가점 계산기, 자동차세·재산세 계산기 추가</li>
-          <li>퇴직금·연차수당·주휴수당 계산기 추가</li>
+          <li>자동차세·재산세 계산기 추가</li>
+          <li>연말정산 공제 항목 가이드</li>
           <li>계산 결과를 이미지로 저장하는 기능</li>
           <li>요율 변경 알림 페이지 운영</li>
         </ul>
@@ -186,11 +202,15 @@
             <li><a href="./calculators/loan-interest.html">대출 이자</a></li>
             <li><a href="./calculators/stock-averaging.html">주식 평단가</a></li>
             <li><a href="./calculators/salary-net.html">연봉 실수령액</a></li>
+            <li><a href="./calculators/severance-pay.html">퇴직금</a></li>
+            <li><a href="./calculators/subscription-score.html">청약가점</a></li>
+            <li><a href="./calculators/acquisition-tax.html">취득세</a></li>
           </ul>
         </div>
         <div>
           <h3>사이트</h3>
           <ul class="footer-links">
+            <li><a href="./guides/index.html">가이드 모음</a></li>
             <li><a href="./about.html">사이트 소개</a></li>
             <li><a href="./contact.html">문의하기</a></li>
             <li><a href="./privacy.html">개인정보처리방침</a></li>

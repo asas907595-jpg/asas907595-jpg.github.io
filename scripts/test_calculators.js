@@ -237,5 +237,128 @@
   var p5 = sal.compute({ annualSalary: 0, monthlyNonTax: 200000, family: 0, children: -3 });
   notNaN(p5, "실수령액: 음수·0 입력");
 
+  /* ---------------- 퇴직금 ---------------- */
+
+  var sev = window.CalcSeverance;
+
+  var sv1 = sev.compute({
+    startDate: "2016-01-01", endDate: "2026-12-31",
+    last3MonthsPay: 12000000, annualBonus: 4000000, annualLeavePay: 0
+  });
+  eq(sv1.valid, true, "퇴직금: 계산 가능");
+  eq(sv1.days, 4018, "퇴직금: 재직일수 4,018일");
+  eq(sv1.taxYears, 11, "퇴직금: 세금용 근속연수 11년");
+  eq(sv1.periodDays, 92, "퇴직금: 3개월 92일");
+  eq(sv1.avgBasis, 13000000, "퇴직금: 3개월 임금총액 1,300만 원");
+  near(sv1.dailyAvg, 141304.3478, 0.01, "퇴직금: 1일 평균임금 141,304.35원");
+  eq(sv1.severance, 46665276, "퇴직금: 세전 퇴직금 46,665,276원");
+  eq(sv1.serviceDeduction, 17500000, "퇴직금: 근속연수공제 1,750만 원");
+  eq(sv1.convertedWage, 31816664, "퇴직금: 환산급여 31,816,664원");
+  eq(sv1.convertedDeduction, 22289998, "퇴직금: 환산급여공제 22,289,998원");
+  eq(sv1.taxBase, 9526666, "퇴직금: 과세표준 9,526,666원");
+  eq(sv1.tax, 523966, "퇴직금: 퇴직소득세 523,966원");
+  eq(sv1.localTax, 52396, "퇴직금: 지방소득세 52,396원");
+  eq(sv1.taxTotal, 576362, "퇴직금: 세금 합계 576,362원");
+  eq(sv1.net, 46088914, "퇴직금: 실수령 46,088,914원");
+  notNaN(sv1, "퇴직금 결과");
+
+  var sv2 = sev.compute({ startDate: "2025-06-01", endDate: "2026-06-01", last3MonthsPay: 9000000 });
+  eq(sv2.days, 366, "퇴직금: 366일 재직");
+  eq(sv2.taxYears, 1, "퇴직금: 1년 근속 세금연수");
+  eq(sv2.severance, 2911179, "퇴직금: 366일 퇴직금 2,911,179원");
+  eq(sv2.taxTotal, 32854, "퇴직금: 1년 근속 세금 32,854원");
+
+  var sv3 = sev.compute({ startDate: "2025-06-01", endDate: "2026-01-31", last3MonthsPay: 9000000 });
+  eq(sv3.days, 245, "퇴직금: 245일 재직");
+  eq(sv3.severance, 0, "퇴직금: 1년 미만은 0원");
+  eq(sv3.notes.length > 0, true, "퇴직금: 1년 미만 안내");
+
+  var sv4 = sev.compute({});
+  eq(sv4.valid, false, "퇴직금: 빈 입력 미계산");
+  notNaN(sv4, "퇴직금 빈 입력");
+
+  var sv5 = sev.compute({ startDate: "2026-01-01", endDate: "2025-01-01", last3MonthsPay: 9000000 });
+  eq(sv5.valid, false, "퇴직금: 날짜 역순 미계산");
+
+  /* ---------------- 청약가점 ---------------- */
+
+  var sub = window.CalcSubscription;
+
+  var u1 = sub.compute({ noHouseYears: 7, noHouseMonths: 6, dependents: 3, bondYears: 10, bondMonths: 3, spouseBondYears: 2 });
+  eq(u1.noHousePoints, 16, "청약: 무주택 7년6개월 16점");
+  eq(u1.dependentPoints, 20, "청약: 부양가족 3명 20점");
+  eq(u1.bondPoints, 12, "청약: 통장 10년3개월 12점");
+  eq(u1.spousePoints, 3, "청약: 배우자 3점");
+  eq(u1.bondTotal, 15, "청약: 통장 합계 15점");
+  eq(u1.total, 51, "청약: 총점 51점");
+  notNaN(u1, "청약 결과");
+
+  var u2 = sub.compute({ noHouseYears: 20, dependents: 9, bondYears: 20, spouseBondYears: 5 });
+  eq(u2.total, 84, "청약: 만점 84점");
+  eq(u2.noHousePoints, 32, "청약: 무주택 만점 32점");
+  eq(u2.bondTotal, 17, "청약: 통장 상한 17점");
+
+  var u3 = sub.compute({ bondYears: 15 });
+  eq(u3.noHousePoints, 0, "청약: 무주택 0년 0점");
+  eq(u3.dependentPoints, 5, "청약: 부양가족 0명 5점");
+  eq(u3.spousePoints, 0, "청약: 배우자 없음 0점");
+  eq(u3.total, 22, "청약: 최소 조합 22점");
+
+  var u4 = sub.compute({ noHouseYears: 1, bondYears: 0, bondMonths: 5, dependents: 0 });
+  eq(u4.noHousePoints, 4, "청약: 무주택 1년 4점");
+  eq(u4.bondPoints, 1, "청약: 통장 5개월 1점");
+  notNaN(u4, "청약 짧은 기간");
+
+  var u5 = sub.compute({});
+  eq(u5.total, 5, "청약: 빈 입력 5점(부양가족 0명)");
+  eq(u5.notes.length > 0, true, "청약: 무주택기간 안내");
+
+  /* ---------------- 취득세 ---------------- */
+
+  var acq = window.CalcAcquisition;
+
+  var a1 = acq.compute({ price: 700000000, houses: 1, adjusted: false, areaOver85: true });
+  eq(a1.valid, true, "취득세: 계산 가능");
+  near(a1.rate, 1.6666667 / 100, 1e-9, "취득세: 7억 선형세율 1.6667%");
+  eq(a1.acqTax, 11666666, "취득세: 취득세 11,666,666원");
+  near(a1.eduRate, 0.0016666667, 1e-9, "취득세: 지방교육세율 0.1667%");
+  eq(a1.eduTax, 1166666, "취득세: 지방교육세 1,166,666원");
+  near(a1.ruralRate, 0.002, 1e-9, "취득세: 농특세율 0.2%");
+  eq(a1.ruralTax, 1400000, "취득세: 농특세 1,400,000원");
+  eq(a1.total, 14233332, "취득세: 합계 14,233,332원");
+  notNaN(a1, "취득세 결과");
+
+  var a2 = acq.compute({ price: 1000000000, houses: 2, adjusted: true, areaOver85: true });
+  near(a2.rate, 0.08, 1e-9, "취득세: 2주택 조정 8%");
+  eq(a2.acqTax, 80000000, "취득세: 2주택 취득세 8,000만 원");
+  eq(a2.eduTax, 4000000, "취득세: 지방교육세 400만 원");
+  near(a2.ruralRate, 0.006, 1e-9, "취득세: 농특세 0.6%");
+  eq(a2.ruralTax, 6000000, "취득세: 농특세 600만 원");
+  eq(a2.total, 90000000, "취득세: 2주택 합계 9,000만 원");
+
+  var a3 = acq.compute({ price: 500000000, houses: 1, areaOver85: false, firstHome: true });
+  near(a3.rate, 0.01, 1e-9, "취득세: 생애최초 1%");
+  eq(a3.exemption, 2000000, "취득세: 생애최초 감면 200만 원");
+  eq(a3.acqNet, 3000000, "취득세: 감면 후 취득세 300만 원");
+  eq(a3.total, 3500000, "취득세: 생애최초 합계 350만 원");
+
+  var a4 = acq.compute({ price: 1300000000, houses: 1, firstHome: true });
+  near(a4.rate, 0.03, 1e-9, "취득세: 9억 초과 3%");
+  eq(a4.exemption, 0, "취득세: 12억 초과 감면 없음");
+  eq(a4.total, 42900000, "취득세: 13억 합계 4,290만 원");
+
+  var a5 = acq.compute({ price: 600000000, houses: 3, adjusted: false, areaOver85: true });
+  near(a5.rate, 0.08, 1e-9, "취득세: 3주택 비조정 8%");
+  eq(a5.total, 54000000, "취득세: 3주택 합계 5,400만 원");
+
+  var a6 = acq.compute({ price: 600000000, houses: 4, adjusted: false });
+  near(a6.rate, 0.12, 1e-9, "취득세: 4주택 12%");
+  eq(a6.eduTax, 2400000, "취득세: 4주택 지방교육세 0.4%");
+
+  var a7 = acq.compute({});
+  eq(a7.valid, false, "취득세: 빈 입력 미계산");
+  eq(a7.total, 0, "취득세: 빈 입력 0원");
+  notNaN(a7, "취득세 빈 입력");
+
   return JSON.stringify({ total: passed + failures.length, passed: passed, failures: failures });
 })();

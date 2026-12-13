@@ -185,5 +185,158 @@
     eqText("sal-amount-label", "월 급여(세전)", "실수령액: 라벨 전환");
   }
 
+  if (PAGE_NAME === "sev") {
+    var sevForm = REG["sev-form"];
+    truthy(!!sevForm, "퇴직금: 폼 요소");
+
+    // 빈 상태 (입사일·퇴사일 모두 비어 있음)
+    eqText("sev-total", "—", "퇴직금: 빈 입력 표시");
+    eqText("sev-badge", "입력 대기", "퇴직금: 빈 입력 배지");
+    eqText("sev-days", "—", "퇴직금: 빈 입력 재직일수");
+
+    REG["sev-start"].value = "2016-01-01";
+    REG["sev-end"].value = "2026-12-31";
+    REG["sev-pay"].value = "12,000,000";
+    REG["sev-bonus"].value = "4,000,000";
+    REG["sev-leave"].value = "";
+    sevForm.fire("input");
+
+    eqText("sev-total", "46,665,276", "퇴직금: 세전 퇴직금 표시");
+    eqText("sev-days", "4,018일", "퇴직금: 재직일수 표시");
+    eqText("sev-years", "11.01년", "퇴직금: 근속연수 표시");
+    eqText("sev-tax-years", "11년", "퇴직금: 세금용 근속연수 표시");
+    eqText("sev-period-days", "92일", "퇴직금: 3개월 산정기간 표시");
+    eqText("sev-basis", "13,000,000원", "퇴직금: 3개월 임금총액 표시");
+    eqText("sev-daily", "141,304원", "퇴직금: 1일 평균임금 표시");
+    eqText("sev-service-deduction", "17,500,000원", "퇴직금: 근속연수공제 표시");
+    eqText("sev-converted", "31,816,664원", "퇴직금: 환산급여 표시");
+    eqText("sev-converted-deduction", "22,289,998원", "퇴직금: 환산급여공제 표시");
+    eqText("sev-tax-base", "9,526,666원", "퇴직금: 과세표준 표시");
+    eqText("sev-tax", "523,966원", "퇴직금: 퇴직소득세 표시");
+    eqText("sev-local", "52,396원", "퇴직금: 지방소득세 표시");
+    eqText("sev-tax-total", "576,362원", "퇴직금: 세금 합계 표시");
+    eqText("sev-net", "46,088,914원", "퇴직금: 세후 실수령 표시");
+    eqText("sev-rate", "1.24%", "퇴직금: 실효세율 표시");
+    eqText("sev-badge", "퇴직소득세 반영", "퇴직금: 세금 반영 배지");
+    truthy(REG["sev-total-sub"].textContent.indexOf("1일 평균임금") === 0, "퇴직금: 요약 문구 생성");
+    truthy(REG["sev-note"].children.length > 0, "퇴직금: 안내 문구 생성");
+
+    // 1년 미만 근속
+    REG["sev-start"].value = "2025-06-01";
+    REG["sev-end"].value = "2026-01-31";
+    REG["sev-pay"].value = "9,000,000";
+    REG["sev-bonus"].value = "";
+    sevForm.fire("change");
+    eqText("sev-total", "0", "퇴직금: 1년 미만 0원 표시");
+    eqText("sev-days", "245일", "퇴직금: 245일 재직 표시");
+    eqText("sev-badge", "1년 미만", "퇴직금: 1년 미만 배지");
+  }
+
+  if (PAGE_NAME === "sub") {
+    var subForm = REG["sub-form"];
+    truthy(!!subForm, "청약: 폼 요소");
+
+    // 빈 상태 — 부양가족 0명 5점만 남습니다.
+    eqText("sub-total", "5", "청약: 빈 입력 5점 표시");
+    eqText("sub-badge", "전략 필요", "청약: 빈 입력 배지");
+    eqText("sub-bond", "0점", "청약: 통장 미가입 0점 표시");
+
+    REG["sub-no-house-years"].value = "7";
+    REG["sub-no-house-months"].value = "6";
+    REG["sub-dependents"].value = "3";
+    REG["sub-bond-years"].value = "10";
+    REG["sub-bond-months"].value = "3";
+    REG["sub-spouse-years"].value = "2";
+    REG["sub-spouse-months"].value = "0";
+    subForm.fire("input");
+
+    eqText("sub-total", "51", "청약: 총점 51점 표시");
+    eqText("sub-no-house", "16점", "청약: 무주택 점수 표시");
+    eqText("sub-no-house-label", "7년 6개월", "청약: 무주택 기간 표시");
+    eqText("sub-dependent", "20점", "청약: 부양가족 점수 표시");
+    eqText("sub-dependent-label", "3명", "청약: 부양가족 수 표시");
+    eqText("sub-bond", "12점", "청약: 통장 점수 표시");
+    eqText("sub-bond-label", "10년 3개월", "청약: 통장 기간 표시");
+    eqText("sub-spouse", "+3점", "청약: 배우자 합산 표시");
+    eqText("sub-bond-total", "15점", "청약: 통장 합계 표시");
+    eqText("sub-percent", "60.7%", "청약: 만점 대비 표시");
+    eqText("sub-grade", "도전권", "청약: 구간 표시");
+    eqText("sub-badge", "전략 필요", "청약: 배지 표시(51점)");
+    eqText("sub-total-sub", "무주택 16점 + 부양가족 20점 + 통장 15점 (84점 만점)", "청약: 항목 합산 문구");
+    truthy(REG["sub-bar-no-house"].style.width === "50.0%", "청약: 무주택 막대 50%");
+    truthy(REG["sub-bar-dependent"].style.width === "57.1%", "청약: 부양가족 막대 57.1%");
+    truthy(REG["sub-bar-bond"].style.width === "88.2%", "청약: 통장 막대 88.2%");
+    truthy(REG["sub-advice"].textContent.indexOf("50점대") !== -1, "청약: 구간 조언 문구");
+    truthy(REG["sub-note"].children.length > 0, "청약: 안내 문구 생성");
+
+    // 만점 조합
+    REG["sub-no-house-years"].value = "20";
+    REG["sub-no-house-months"].value = "0";
+    REG["sub-dependents"].value = "6";
+    REG["sub-bond-years"].value = "20";
+    REG["sub-spouse-years"].value = "5";
+    subForm.fire("change");
+    eqText("sub-total", "84", "청약: 만점 84점 표시");
+    eqText("sub-bond-total", "17점", "청약: 통장 17점 상한 표시");
+    eqText("sub-badge", "경쟁권 이상", "청약: 배지 표시(84점)");
+    eqText("sub-grade", "상위권", "청약: 구간 표시(84점)");
+    truthy(REG["sub-bar-bond"].style.width === "100.0%", "청약: 통장 막대 100%");
+  }
+
+  if (PAGE_NAME === "acq") {
+    var acqForm = REG["acq-form"];
+    truthy(!!acqForm, "취득세: 폼 요소");
+
+    // 빈 상태
+    eqText("acq-total", "—", "취득세: 빈 입력 표시");
+    eqText("acq-badge", "입력 대기", "취득세: 빈 입력 배지");
+
+    REG["acq-price"].value = "700,000,000";
+    REG["acq-houses"].value = "1";
+    REG["acq-area"].value = "over";
+    REG["acq-adjusted"].checked = false;
+    REG["acq-first"].checked = false;
+    acqForm.fire("input");
+
+    eqText("acq-total", "14,233,332", "취득세: 7억 총세액 표시");
+    eqText("acq-rate", "1.67%", "취득세: 선형세율 표시");
+    eqText("acq-rate-label", "1주택 1.67%", "취득세: 세율 구간 이름");
+    eqText("acq-tax", "11,666,666원", "취득세: 취득세 표시");
+    eqText("acq-edu-rate", "0.17%", "취득세: 지방교육세율 표시");
+    eqText("acq-edu", "1,166,666원", "취득세: 지방교육세 표시");
+    eqText("acq-rural-rate", "0.2%", "취득세: 농특세율 표시");
+    eqText("acq-rural", "1,400,000원", "취득세: 농특세 표시");
+    eqText("acq-exemption", "0원", "취득세: 감면 없음 표시");
+    eqText("acq-net", "11,666,666원", "취득세: 감면 후 취득세 표시");
+    eqText("acq-effective", "2.03%", "취득세: 실효세율 표시");
+    eqText("acq-badge", "일반세율", "취득세: 일반세율 배지");
+    truthy(REG["acq-total-sub"].textContent.indexOf("취득가액 700,000,000원") === 0, "취득세: 계산 근거 문구");
+    truthy(REG["acq-note"].children.length > 0, "취득세: 안내 문구 생성");
+
+    // 2주택 조정대상지역 중과
+    REG["acq-price"].value = "1,000,000,000";
+    REG["acq-houses"].value = "2";
+    REG["acq-adjusted"].checked = true;
+    REG["acq-area"].value = "over";
+    acqForm.fire("change");
+    eqText("acq-total", "90,000,000", "취득세: 2주택 조정 합계 표시");
+    eqText("acq-rate", "8%", "취득세: 중과세율 표시");
+    eqText("acq-rate-label", "2주택 조정대상지역 8%", "취득세: 중과 구간 이름");
+    eqText("acq-badge", "다주택 중과", "취득세: 중과 배지");
+
+    // 생애최초 · 85㎡ 이하
+    REG["acq-price"].value = "500,000,000";
+    REG["acq-houses"].value = "1";
+    REG["acq-adjusted"].checked = false;
+    REG["acq-area"].value = "under";
+    REG["acq-first"].checked = true;
+    acqForm.fire("change");
+    eqText("acq-total", "3,500,000", "취득세: 생애최초 합계 표시");
+    eqText("acq-exemption", "−2,000,000원", "취득세: 생애최초 감면 표시");
+    eqText("acq-rural-rate", "해당 없음", "취득세: 85㎡ 이하 농특세 없음");
+    eqText("acq-badge", "생애최초 감면", "취득세: 생애최초 배지");
+    eqText("acq-effective", "0.70%", "취득세: 생애최초 실효세율 표시");
+  }
+
   return JSON.stringify({ page: PAGE_NAME, total: passed + failures.length, passed: passed, failures: failures });
 })();
