@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>증여세 계산기 (2026년 공제·세율·세대생략 할증) | 계산키트</title>
+  <meta name="description" content="관계별 증여재산공제와 혼인·출산 공제, 10년 합산 증여, 누진세율 10~50%, 세대생략 할증 30·40%, 자진신고 세액공제 3%를 반영해 예상 증여세를 계산합니다.">
+  <meta name="keywords" content="증여세 계산기, 증여세 면제한도, 증여재산공제, 혼인출산 공제, 세대생략 할증, 10년 합산 증여">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0b1b33">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/calculators/gift-tax.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="계산키트">
+  <meta property="og:title" content="증여세 계산기 (2026년 기준)">
+  <meta property="og:description" content="공제 한도와 누진세율, 세대생략 할증, 신고 공제를 반영한 예상 증여세.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/calculators/gift-tax.html">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/common.js" defer></script>
+  <script src="../js/calc-gift.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "증여세 계산기",
+    "url": "https://asas907595-jpg.github.io/calculators/gift-tax.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "모든 웹 브라우저",
+    "inLanguage": "ko",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "description": "관계별 증여재산공제(배우자 6억, 직계존속 5천만, 미성년 2천만, 기타친족 1천만)와 혼인·출산 공제, 10년 합산, 누진세율, 세대생략 할증, 신고세액공제 3%를 반영해 증여세를 계산합니다."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "성인 자녀에게 1억 원을 증여하면 세금은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "직계존속 공제 5,000만 원을 빼고 과세표준 5,000만 원에 10%를 적용해 산출세액 500만 원, 자진신고 세액공제 3%(15만 원)를 빼면 485만 원입니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "혼인·출산 증여재산공제는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "직계존속에게서 혼인일 전후 2년 또는 자녀 출생일부터 2년 이내에 받으면 1억 원을 기본 공제와 별도로 공제합니다. 혼인 공제와 출산 공제를 합쳐 1억 원이 한도입니다(상속세 및 증여세법 제53조의2)." }
+      },
+      {
+        "@type": "Question",
+        "name": "10년 안에 받은 증여도 합산되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "같은 사람에게서 10년 이내에 받은 증여의 과세가액 합계가 1,000만 원 이상이면 이번 증여에 합산해 누진세율을 적용합니다. 직계존속은 부부 합산으로 계산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "손자녀에게 증여하면 세금이 더 높나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "조부모가 손자녀에게 증여하면 증여자의 자녀가 아닌 직계비속에 대한 증여로 산출세액의 30%를 할증합니다. 미성년자가 20억 원을 초과해 받으면 40%입니다(제57조)." }
+      },
+      {
+        "@type": "Question",
+        "name": "증여세 신고는 언제까지 해야 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "증여받은 날이 속하는 달의 말일부터 3개월 이내입니다. 기한 내 신고하면 산출세액의 3%를 공제받고, 늦으면 무신고가산세 20%와 납부지연가산세가 붙습니다." }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867"
+          crossorigin="anonymous"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="계산키트 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="3" width="16" height="18" rx="2.5" stroke="#fff" stroke-width="1.8"/>
+            <path d="M8 7.5h8M8 11.5h3M8 15.5h3M14.5 11.8v3.4M12.8 13.5h3.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>계산키트 <small>GYESANKIT</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav" type="button">
+        <span class="bars" aria-hidden="true"><span></span></span> 메뉴
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="주요 메뉴">
+        <a href="../index.html">홈</a>
+        <a href="../calculators/capital-gains-tax.html">양도세</a>
+        <a href="../calculators/brokerage-fee.html">중개보수</a>
+        <a href="../calculators/loan-interest.html">대출이자</a>
+        <a href="../calculators/stock-averaging.html">평단가</a>
+        <a href="../calculators/salary-net.html">실수령액</a>
+        <a href="../guides/index.html">가이드</a>
+        <a href="../about.html">소개</a>
+        <a href="../contact.html">문의</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-head">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="현재 위치">
+        <ol>
+          <li><a href="../index.html">홈</a></li>
+          <li><a href="../index.html#calculators">부동산·세금</a></li>
+          <li aria-current="page">증여세 계산기</li>
+        </ol>
+      </nav>
+      <h1>증여세 계산기</h1>
+      <p>누구에게 얼마를 증여하는지에 따라 공제 한도가 달라집니다. 관계별 증여재산공제와 혼인·출산 공제, 10년 합산, 누진세율, 세대생략 할증, 자진신고 공제를 모두 반영해 예상 증여세를 계산합니다.</p>
+      <span class="updated">2026년 12월 13일 기준 · 상속세 및 증여세법(2026.1.1 시행)</span>
+    </div>
+  </section>
+
+  <main id="main">
+    <div class="container">
+      <section class="calc-shell" aria-labelledby="calc-title">
+        <div class="calc-shell-head">
+          <h2 id="calc-title">내 조건으로 계산하기</h2>
+          <p class="hint">증여재산공제는 10년 누계 한도입니다.</p>
+        </div>
+        <div class="calc-body">
+          <form id="gt-form" class="calc-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="gt-relation">누구에게 받나요 (증여자)</label>
+                <select class="input" id="gt-relation" name="relation">
+                  <option value="parent" selected>부모 (직계존속)</option>
+                  <option value="grandparent">조부모 (직계존속·세대생략)</option>
+                  <option value="spouse">배우자</option>
+                  <option value="child">자녀 (직계비속)</option>
+                  <option value="relative">기타친족 (4촌 이내 혈족·3촌 이내 인척)</option>
+                  <option value="other">타인 (공제 없음)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gt-amount">증여재산가액</label>
+                <p class="help">시가로 평가한 금액을 원 단위로 입력하세요.</p>
+                <div class="input-wrap">
+                  <input class="input" id="gt-amount" name="amount" type="text" inputmode="numeric" data-money placeholder="예: 100,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="gt-prior">10년 이내 같은 사람에게 받은 증여 합계</label>
+                <p class="help">1천만 원 이상이면 합산해 누진세율을 적용합니다.</p>
+                <div class="input-wrap">
+                  <input class="input" id="gt-prior" name="prior" type="text" inputmode="numeric" data-money placeholder="예: 50,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="gt-prior-tax">그때 낸 증여세 (기납부세액)</label>
+                <p class="help">합산 신고 시 이미 낸 세액을 빼 줍니다. 모르면 비워 두세요.</p>
+                <div class="input-wrap">
+                  <input class="input" id="gt-prior-tax" name="priorTax" type="text" inputmode="numeric" data-money placeholder="예: 3,000,000" autocomplete="off">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="gt-minor">
+                  <input type="checkbox" id="gt-minor" name="minor">
+                  <span><strong>수증자가 미성년자</strong> (직계존속에게 받을 때 공제 2,000만 원)</span>
+                </label>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="gt-marriage">
+                  <input type="checkbox" id="gt-marriage" name="marriage">
+                  <span><strong>혼인·출산 증여재산공제 적용</strong> (직계존속에게서 받을 때 1억 원 별도 공제)</span>
+                </label>
+              </div>
+              <div class="field span-2">
+                <label class="check-row" for="gt-filing">
+                  <input type="checkbox" id="gt-filing" name="filing" checked>
+                  <span><strong>기한 내 자진신고</strong> (산출세액의 3% 세액공제)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">계산하기</button>
+              <button class="btn" type="reset">초기화</button>
+              <button class="btn" type="button" data-copy-link>결과 링크 복사</button>
+              <p class="copy-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="calc-result-wrap" aria-live="polite">
+            <div class="result-head">
+              <h3>예상 증여세</h3>
+              <span class="stamp">2026년 세율</span>
+            </div>
+            <div class="big-result" id="gt-result-box">
+              <p class="label">납부할 세액 (지방소득세 별도)</p>
+              <p class="value"><span id="gt-total">—</span> <small>원</small></p>
+              <p class="sub" id="gt-total-sub">증여재산가액을 입력하면 예상 증여세가 계산됩니다.</p>
+            </div>
+            <ul class="pill-row">
+              <li><span class="pill neutral" id="gt-badge">입력 대기</span></li>
+            </ul>
+            <ul class="result-list">
+              <li><span class="k">공제 한도 (10년 누계)</span><span class="v" id="gt-limit">—</span></li>
+              <li><span class="k">적용 공제액</span><span class="v" id="gt-deduction">—</span></li>
+              <li><span class="k">과세표준</span><span class="v" id="gt-tax-base">—</span></li>
+              <li><span class="k">세율</span><span class="v" id="gt-rate">—</span></li>
+              <li><span class="k">산출세액</span><span class="v" id="gt-calc-tax">—</span></li>
+              <li><span class="k">세대생략 할증</span><span class="v" id="gt-surcharge">—</span></li>
+              <li><span class="k">세액공제</span><span class="v" id="gt-credit">—</span></li>
+              <li><span class="k">증여재산 대비 실효세율</span><span class="v" id="gt-effective">—</span></li>
+            </ul>
+            <div class="result-note" id="gt-note"></div>
+            <p class="result-note text-muted" id="gt-summary"></p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ad-slot leaderboard" aria-hidden="true">Advertisement · 광고 영역</div>
+
+      <article class="prose">
+        <h2>계산 과정</h2>
+        <p>증여세는 <strong>증여재산가액 → 증여재산공제 → 과세표준 → 세율 → 산출세액 → 할증 → 세액공제</strong> 순서로 계산합니다. 아래 표는 위에서 입력한 조건을 그대로 따라간 결과입니다. 어느 단계에서 금액이 커지는지 확인해 보세요.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>입력 조건 기준 계산 과정</caption>
+            <thead>
+              <tr><th scope="col">단계</th><th scope="col">금액</th></tr>
+            </thead>
+            <tbody id="gt-steps-body">
+              <tr><td colspan="2" style="text-align:center;color:#8b95a5">금액을 입력하면 계산 과정이 표시됩니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>관계별 증여재산공제 한도</h2>
+        <p>공제는 증여자와 수증자의 관계로 정해지고, <strong>10년 동안의 누계</strong>로 계산합니다. 같은 사람에게서 10년 안에 여러 번 받아도 한도를 나눠 쓰는 개념입니다. 직계존속(부모·조부모)은 부부 합산으로 보아 아버지·어머니에게 받은 금액을 합쳐 5,000만 원(미성년 2,000만 원)까지 공제됩니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>증여재산공제 한도 (상속세 및 증여세법 제53조)</caption>
+            <thead>
+              <tr><th scope="col">증여자</th><th scope="col">공제 한도 (10년 누계)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>배우자</td><td>6억 원</td></tr>
+              <tr><td>직계존속 (부모·조부모)</td><td>5,000만 원 · 수증자가 미성년자면 2,000만 원</td></tr>
+              <tr><td>직계비속 (자녀)</td><td>5,000만 원</td></tr>
+              <tr><td>4촌 이내 혈족·3촌 이내 인척</td><td>1,000만 원</td></tr>
+              <tr><td>그 밖의 사람</td><td>없음</td></tr>
+              <tr><td>혼인·출산 공제 (직계존속에게서)</td><td>기본 공제와 별도로 1억 원 (혼인·출산 합계)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>증여세 세율표</h2>
+        <p>과세표준에 아래 세율을 적용하고 누진공제를 빼면 산출세액이 됩니다. 상속세와 같은 5단계 세율입니다. 과세표준이 50만 원 미만이면 증여세를 부과하지 않습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>증여세 기본세율 (제56조·제26조)</caption>
+            <thead>
+              <tr><th scope="col">과세표준</th><th scope="col">세율</th><th scope="col">누진공제</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1억 원 이하</td><td>10%</td><td>없음</td></tr>
+              <tr><td>1억 원 초과 ~ 5억 원 이하</td><td>20%</td><td>1,000만 원</td></tr>
+              <tr><td>5억 원 초과 ~ 10억 원 이하</td><td>30%</td><td>6,000만 원</td></tr>
+              <tr><td>10억 원 초과 ~ 30억 원 이하</td><td>40%</td><td>1억 6,000만 원</td></tr>
+              <tr><td>30억 원 초과</td><td>50%</td><td>4억 6,000만 원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>증여재산가액별 예상 세액</h2>
+        <p>아래 표는 위에서 고른 관계와 공제 조건을 그대로 적용해, 증여재산가액만 바꿔 계산한 결과입니다. 10년 합산과 기납부세액은 반영하지 않았습니다. 같은 1억 원이라도 누구에게 받는지에 따라 세금이 크게 달라지는 것을 볼 수 있습니다.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>증여재산가액 구간별 비교 (자진신고 공제 반영)</caption>
+            <thead>
+              <tr><th scope="col">증여재산가액</th><th scope="col">공제</th><th scope="col">과세표준</th><th scope="col">납부할 세액</th></tr>
+            </thead>
+            <tbody id="gt-compare-body">
+              <tr><td colspan="4" style="text-align:center;color:#8b95a5">금액을 입력하면 구간별 비교가 표시됩니다</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>혼인·출산 공제, 1억 원을 따로 쓰는 방법</h2>
+        <p>2024년 1월 1일 이후 증여분부터 <strong>혼인·출산 증여재산공제</strong>가 시행되고 있습니다. 직계존속에게서 혼인일 전후 2년, 또는 자녀의 출생·입양일부터 2년 이내에 증여받으면 기본 공제와 별도로 1억 원을 더 공제합니다. 혼인 공제와 출산 공제를 합쳐 1억 원이 한도이고, 이 금액은 10년 합산 계산에서 빠집니다.</p>
+        <p>예를 들어 성인 자녀가 부모에게 1억 5,000만 원을 받으면서 혼인 공제를 적용하면, 기본 공제 5,000만 원 + 혼인 공제 1억 원 = 1억 5,000만 원이 공제되어 과세표준이 0원이 됩니다. 다만 혼인일 전에 공제를 받고 2년 안에 혼인하지 않으면 수정신고를 해야 하고 이자상당액이 붙습니다.</p>
+
+        <h2>10년 합산, 왜 중요한가</h2>
+        <p>증여세는 10년 단위로 누진세율을 다시 적용합니다. 그래서 10년 안에 나눠 받으면 합산되어 더 높은 세율 구간에 들어갈 수 있습니다. 반대로 10년이 지나면 이전 증여는 합산에서 빠지므로, 시기를 나누는 것만으로도 세 부담이 달라집니다. 같은 사람에게서 받은 증여 과세가액 합계가 1,000만 원 미만이면 합산하지 않습니다.</p>
+        <p>합산 신고를 할 때는 이전에 낸 증여세(기납부세액)를 빼야 실제 납부액이 됩니다. 계산기의 '그때 낸 증여세' 칸에 그 금액을 넣으면 이중 과세를 피한 결과를 볼 수 있습니다.</p>
+
+        <h2>신고 기한과 절차</h2>
+        <ul class="checklist">
+          <li><strong>신고 기한</strong> — 증여받은 날이 속하는 달의 말일부터 3개월 이내입니다. 증여자가 비거주자이거나 수증자가 비거주자인 등 일부 경우에는 6개월입니다.</li>
+          <li><strong>신고 방법</strong> — 홈택스에서 '증여세 신고'로 전자신고하거나 관할 세무서에 방문 신고합니다.</li>
+          <li><strong>자진신고 공제</strong> — 기한 내 신고하면 산출세액(세대생략 할증 포함)의 3%를 공제합니다. 계산기의 체크박스가 이 값을 반영합니다.</li>
+          <li><strong>납부</strong> — 납부할 세액이 1,000만 원을 넘으면 2개월 이내 분납이 가능하고, 일정 요건을 갖추면 연부연납도 신청할 수 있습니다.</li>
+          <li><strong>지방소득세</strong> — 증여세의 10%가 지방소득세로 별도 부과됩니다. 계산 결과는 국세만 반영했습니다.</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>성인 자녀에게 1억 원을 증여하면 세금은 얼마인가요?</summary>
+            <div>
+              <p>공제 5,000만 원을 빼면 과세표준 5,000만 원, 10% 세율로 500만 원입니다. 기한 내 신고하면 3%(15만 원)를 공제해 <strong>485만 원</strong>이 됩니다. 여기에 지방소득세 48만 5,000원이 따로 붙습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>부부가 각각 자녀에게 증여하면 공제가 두 배인가요?</summary>
+            <div>
+              <p>아닙니다. 직계존속은 부부 합산으로 5,000만 원(미성년 2,000만 원)이 한도입니다. 어머니에게 5,000만 원, 아버지에게 5,000만 원을 받으면 합쳐 1억 원 중 5,000만 원만 공제됩니다. 배우자 공제 6억 원은 부부 사이 증여에 적용되는 별도 한도입니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>10년 합산은 어떤 경우에 적용되나요?</summary>
+            <div>
+              <p>같은 사람에게서 10년 이내에 받은 증여의 과세가액 합계가 1,000만 원 이상이면 이번 증여에 합산합니다. 1,000만 원 미만이면 합산하지 않습니다. 직계존속은 부부를 같은 사람으로 봅니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>손자녀에게 증여하면 왜 세금이 더 많나요?</summary>
+            <div>
+              <p>조부모가 손자녀에게 바로 증여하면 부모 세대를 건너뛰는 증여로 보아 산출세액의 30%를 할증합니다. 미성년 손자녀가 20억 원을 넘겨 받으면 40%입니다. 다만 증여자의 자녀(부모)가 사망해 그 자녀의 자녀가 받는 경우에는 할증하지 않습니다.</p>
+            </div>
+          </details>
+          <details>
+            <summary>현금이 아닌 주식·부동산도 계산할 수 있나요?</summary>
+            <div>
+              <p>가능합니다. 다만 증여재산가액은 시가로 평가해야 하고, 부동산은 기준시가·감정가액, 주식은 보충적 평가방법 등 평가 방식이 따로 있습니다. 계산기에는 평가가 끝난 금액을 넣으면 됩니다. 평가 자체는 세무사 확인을 권합니다.</p>
+            </div>
+          </details>
+        </div>
+
+        <div class="inline-cta">
+          <p><strong>공제 한도를 언제, 얼마씩 쓸지 계획하려면</strong><br>2026년 가족 간 증여 면제한도와 10년 합산, 혼인·출산 공제 활용법을 예시로 정리했습니다.</p>
+          <a class="btn btn-primary" href="../guides/gift-tax-exemption-2026.html">증여세 면제한도 가이드 읽기</a>
+        </div>
+
+        <div class="notice plain">
+          <span class="ico" aria-hidden="true">📌</span>
+          <div>
+            <p><strong>자료 기준</strong> — 상속세 및 증여세법(2026년 1월 1일 시행, 법률 제21219호) 제47조·제53조·제53조의2·제55조·제56조·제57조·제69조와 국세청 증여세 안내를 기준으로 2026년 12월 13일에 작성했습니다. 2025년 12월 개정은 영리법인·공익법인 관련 정비로, 공제 금액과 세율은 바뀌지 않았습니다.</p>
+          </div>
+        </div>
+      </article>
+
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">함께 보면 좋은 계산기</h2>
+        <div class="grid grid-3">
+          <a class="calc-card" href="../calculators/acquisition-tax.html">
+            <span class="icon" aria-hidden="true">🧾</span>
+            <h3>주택 취득세 계산기</h3>
+            <p>증여받은 집의 취득세는 별도로 계산합니다.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../calculators/capital-gains-tax.html">
+            <span class="icon" aria-hidden="true">🏠</span>
+            <h3>양도소득세 계산기</h3>
+            <p>증여받은 자산을 팔 때의 세금을 확인하세요.</p>
+            <span class="arrow">계산하기 →</span>
+          </a>
+          <a class="calc-card" href="../guides/gift-tax-exemption-2026.html">
+            <span class="icon" aria-hidden="true">🎁</span>
+            <h3>증여세 면제한도 가이드</h3>
+            <p>10년 합산과 혼인·출산 공제 활용법.</p>
+            <span class="arrow">읽기 →</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>계산키트</h3>
+          <p>부동산·세금·대출·급여 계산을 한곳에 모은 무료 계산기 허브입니다. 모든 계산은 브라우저에서만 이루어지고 입력값은 서버로 전송되지 않습니다.</p>
+          <p style="color:#8fa6c4">기준일 2026년 12월</p>
+        </div>
+        <div>
+          <h3>계산기</h3>
+          <ul class="footer-links">
+            <li><a href="../calculators/capital-gains-tax.html">양도소득세</a></li>
+            <li><a href="../calculators/brokerage-fee.html">중개보수(복비)</a></li>
+            <li><a href="../calculators/loan-interest.html">대출 이자</a></li>
+            <li><a href="../calculators/stock-averaging.html">주식 평단가</a></li>
+            <li><a href="../calculators/salary-net.html">연봉 실수령액</a></li>
+            <li><a href="../calculators/severance-pay.html">퇴직금</a></li>
+            <li><a href="../calculators/subscription-score.html">청약가점</a></li>
+            <li><a href="../calculators/acquisition-tax.html">취득세</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>사이트</h3>
+          <ul class="footer-links">
+            <li><a href="../guides/index.html">가이드 모음</a></li>
+            <li><a href="../about.html">사이트 소개</a></li>
+            <li><a href="../contact.html">문의하기</a></li>
+            <li><a href="../privacy.html">개인정보처리방침</a></li>
+            <li><a href="../terms.html">이용약관</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>알림</h3>
+          <p>계산 결과는 참고용이며 법적·세무적 효력이 없습니다. 신고·계약 전에는 관계 기관과 전문가의 확인을 받으세요.</p>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        계산키트는 세무·법률 대리 서비스를 제공하지 않습니다. 본 사이트의 계산 결과와 콘텐츠를 근거로 한 의사를 결정할 때 발생할 수 있는 손해에 대해 사이트 운영자는 책임을 지지 않으며, 최종 판단과 신고 의무는 이용자에게 있습니다.
+      </p>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> 계산키트 (GyesanKit)</span>
+        <span>문의: asas907595@gmail.com</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

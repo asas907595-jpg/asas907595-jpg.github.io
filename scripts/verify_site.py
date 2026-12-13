@@ -39,6 +39,8 @@ PAGES = [
     "calculators/severance-pay.html",
     "calculators/subscription-score.html",
     "calculators/acquisition-tax.html",
+    "calculators/jeonse-monthly-rent.html",
+    "calculators/gift-tax.html",
     "guides/index.html",
     "guides/capital-gains-tax-2026.html",
     "guides/loan-repayment-comparison.html",
@@ -50,6 +52,12 @@ PAGES = [
     "guides/brokerage-fee-negotiation-guide.html",
     "guides/stock-averaging-and-tax-2026.html",
     "guides/year-end-tax-settlement-2026.html",
+    "guides/jeonse-vs-monthly-rent-2026.html",
+    "guides/gift-tax-exemption-2026.html",
+    "guides/comprehensive-real-estate-tax-2026.html",
+    "guides/youth-housing-dream-loan-2026.html",
+    "guides/isa-account-tax-benefit-2026.html",
+    "guides/housing-lease-report-2026.html",
 ]
 
 CALC_PAGES = {
@@ -61,6 +69,8 @@ CALC_PAGES = {
     "calculators/severance-pay.html": "js/calc-severance.js",
     "calculators/subscription-score.html": "js/calc-subscription.js",
     "calculators/acquisition-tax.html": "js/calc-acquisition.js",
+    "calculators/jeonse-monthly-rent.html": "js/calc-jeonse.js",
+    "calculators/gift-tax.html": "js/calc-gift.js",
 }
 
 DOM_NAMES = {
@@ -72,6 +82,8 @@ DOM_NAMES = {
     "calculators/severance-pay.html": "sev",
     "calculators/subscription-score.html": "sub",
     "calculators/acquisition-tax.html": "acq",
+    "calculators/jeonse-monthly-rent.html": "jr",
+    "calculators/gift-tax.html": "gt",
 }
 
 # 본문 분량 기준(공백 제외 글자 수)
@@ -87,6 +99,12 @@ CONTENT_PAGES = list(CALC_PAGES.keys()) + [
     "guides/brokerage-fee-negotiation-guide.html",
     "guides/stock-averaging-and-tax-2026.html",
     "guides/year-end-tax-settlement-2026.html",
+    "guides/jeonse-vs-monthly-rent-2026.html",
+    "guides/gift-tax-exemption-2026.html",
+    "guides/comprehensive-real-estate-tax-2026.html",
+    "guides/youth-housing-dream-loan-2026.html",
+    "guides/isa-account-tax-benefit-2026.html",
+    "guides/housing-lease-report-2026.html",
 ]
 MIN_CONTENT_CHARS = 2500
 
@@ -417,7 +435,7 @@ var history = { replaceState: function () {} };
 """
     parts = [prelude]
     for js in ["calc-capital-gains", "calc-brokerage", "calc-loan", "calc-stock", "calc-salary",
-               "calc-severance", "calc-subscription", "calc-acquisition"]:
+               "calc-severance", "calc-subscription", "calc-acquisition", "calc-jeonse", "calc-gift"]:
         parts.append((ROOT / "js" / (js + ".js")).read_text(encoding="utf-8"))
     parts.append((ROOT / "scripts" / "test_calculators.js").read_text(encoding="utf-8"))
 

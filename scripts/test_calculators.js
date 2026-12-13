@@ -360,5 +360,133 @@
   eq(a7.total, 0, "취득세: 빈 입력 0원");
   notNaN(a7, "취득세 빈 입력");
 
+  /* ---------------- 전월세 전환율 ---------------- */
+
+  var jr = window.CalcJeonse;
+
+  var j1 = jr.compute({ mode: "toMonthly", deposit: 300000000, newDeposit: 100000000, rate: 5.25, baseRate: 3.25 });
+  eq(j1.valid, true, "전월세: 계산 가능");
+  eq(j1.switched, 200000000, "전월세: 전환금액 2억");
+  near(j1.legalCap, 0.0525, 1e-9, "전월세: 법정 상한 5.25%(기준금리 3.25%)");
+  eq(j1.monthlyAtRate, 875000, "전월세: 2억 × 5.25% = 월 875,000원");
+  eq(j1.monthlyAtCap, 875000, "전월세: 상한 월세 875,000원");
+  eq(j1.annualAtRate, 10500000, "전월세: 연 1,050만 원");
+  eq(j1.exceed, false, "전월세: 상한 이내");
+  eq(j1.table.length, 5, "전월세: 전환율별 표 5행");
+  notNaN(j1, "전월세 결과");
+
+  var j2 = jr.compute({ mode: "toMonthly", deposit: 500000000, newDeposit: 300000000, rate: 6, baseRate: 3.25 });
+  eq(j2.monthlyAtRate, 1000000, "전월세: 6% 적용 시 월 100만 원");
+  eq(j2.monthlyAtCap, 875000, "전월세: 상한은 875,000원");
+  eq(j2.exceed, true, "전월세: 상한 초과 판정");
+
+  var j3 = jr.compute({ mode: "toMonthly", deposit: 100000000, newDeposit: 0, rate: 3, baseRate: 1.0 });
+  near(j3.legalCap, 0.03, 1e-9, "전월세: 기준금리 1% → 상한 3%");
+
+  var j4 = jr.compute({ mode: "toMonthly", deposit: 100000000, newDeposit: 0, rate: 3, baseRate: 9.0 });
+  near(j4.legalCap, 0.10, 1e-9, "전월세: 기준금리 9% → 상한 10%");
+
+  var j5 = jr.compute({ mode: "toJeonse", deposit: 0, newDeposit: 300000000, monthly: 800000, rate: 5.25, baseRate: 3.25 });
+  eq(j5.convertedDeposit, 182857143, "전월세: 월 80만 → 보증금 182,857,143원");
+  eq(j5.depositAtCap, 182857143, "전월세: 상한 적용 보증금도 동일");
+  eq(j5.impliedDeposit, 482857143, "전월세: 합산 보증금 482,857,143원");
+  eq(j5.exceed, false, "전월세: 상한 이내(월세→전세)");
+
+  var j6 = jr.compute({ mode: "toMonthly", deposit: 500000000, newDeposit: 600000000, rate: 5.25, baseRate: 3.25 });
+  eq(j6.valid, false, "전월세: 보증금이 전세보증금보다 크면 미계산");
+
+  var j7 = jr.compute({});
+  eq(j7.valid, false, "전월세: 빈 입력 미계산");
+  eq(j7.monthlyAtRate, 0, "전월세: 빈 입력 0원");
+  notNaN(j7, "전월세 빈 입력");
+
+  /* ---------------- 증여세 ---------------- */
+
+  var gt = window.CalcGift;
+
+  var t1 = gt.compute({ relation: "child", amount: 100000000 });
+  eq(t1.valid, true, "증여세: 계산 가능");
+  eq(t1.limit, 50000000, "증여세: 자녀에게 받음 공제 5천만 원");
+  eq(t1.taxBase, 50000000, "증여세: 과세표준 5천만 원");
+  near(t1.rate, 0.10, 1e-9, "증여세: 10% 구간");
+  eq(t1.calculatedTax, 5000000, "증여세: 산출세액 500만 원");
+  eq(t1.filingCredit, 150000, "증여세: 신고세액공제 15만 원");
+  eq(t1.totalTax, 4850000, "증여세: 납부세액 4,850,000원");
+  near(t1.effectiveRate, 0.0485, 1e-9, "증여세: 실효세율 4.85%");
+  notNaN(t1, "증여세 결과");
+
+  var t2 = gt.compute({ relation: "spouse", amount: 700000000 });
+  eq(t2.limit, 600000000, "증여세: 배우자 공제 6억 원");
+  eq(t2.taxBase, 100000000, "증여세: 배우자 과세표준 1억 원");
+  eq(t2.totalTax, 9700000, "증여세: 배우자 7억 → 970만 원");
+
+  var t3 = gt.compute({ relation: "parent", amount: 300000000 });
+  eq(t3.taxBase, 250000000, "증여세: 부모 3억 과세표준 2.5억");
+  eq(t3.calculatedTax, 40000000, "증여세: 20% 구간 산출세액 4천만 원");
+  eq(t3.totalTax, 38800000, "증여세: 부모 3억 → 3,880만 원");
+
+  var t4 = gt.compute({ relation: "grandparent", minor: true, amount: 500000000 });
+  eq(t4.limit, 20000000, "증여세: 미성년 직계존속 공제 2천만 원");
+  eq(t4.calculatedTax, 86000000, "증여세: 손자녀 5억 산출세액 8,600만 원");
+  eq(t4.surcharge, 25800000, "증여세: 세대생략 30% 할증 2,580만 원");
+  eq(t4.filingCredit, 3354000, "증여세: 할증 포함 신고공제 3,354,000원");
+  eq(t4.totalTax, 108446000, "증여세: 손자녀 5억 총세액 108,446,000원");
+  near(t4.skipRate, 0.30, 1e-9, "증여세: 20억 이하 할증률 30%");
+
+  var t5 = gt.compute({ relation: "parent", minor: true, amount: 30000000 });
+  eq(t5.limit, 20000000, "증여세: 미성년 부모 공제 2천만 원");
+  eq(t5.taxBase, 10000000, "증여세: 미성년 과세표준 1천만 원");
+  eq(t5.totalTax, 970000, "증여세: 미성년 3천만 → 97만 원");
+
+  var t6 = gt.compute({ relation: "parent", amount: 150000000, marriage: true });
+  eq(t6.marriageGift, 100000000, "증여세: 혼인·출산 공제 1억");
+  eq(t6.deduction, 150000000, "증여세: 공제 합계 1.5억");
+  eq(t6.taxBase, 0, "증여세: 혼인 공제 후 과세표준 0");
+  eq(t6.totalTax, 0, "증여세: 혼인 공제 세액 0원");
+  eq(t6.exempt, true, "증여세: 공제 한도 이내");
+
+  var t7 = gt.compute({ relation: "child", amount: 100000000, marriage: true });
+  eq(t7.marriageGift, 0, "증여세: 자녀에게 받으면 혼인 공제 없음");
+
+  var t8 = gt.compute({ relation: "parent", amount: 100000000, prior: 50000000 });
+  eq(t8.mergedPrior, 50000000, "증여세: 10년 합산 5천만 원 반영");
+  eq(t8.taxBase, 100000000, "증여세: 합산 과세표준 1억 원");
+  eq(t8.totalTax, 9700000, "증여세: 합산 후 970만 원");
+
+  var t9 = gt.compute({ relation: "parent", amount: 100000000, prior: 50000000, priorTax: 3000000 });
+  eq(t9.priorCredit, 3000000, "증여세: 기납부세액 300만 원 공제");
+  eq(t9.totalTax, 6700000, "증여세: 합산·기납부 반영 670만 원");
+
+  var t10 = gt.compute({ relation: "parent", amount: 100000000, prior: 5000000 });
+  eq(t10.mergedPrior, 0, "증여세: 1천만 원 미만은 합산 제외");
+  eq(t10.taxBase, 50000000, "증여세: 합산 제외 과세표준 5천만 원");
+
+  var t11 = gt.compute({ relation: "relative", amount: 20000000 });
+  eq(t11.limit, 10000000, "증여세: 기타친족 공제 1천만 원");
+  eq(t11.totalTax, 970000, "증여세: 기타친족 2천만 → 97만 원");
+
+  var t12 = gt.compute({ relation: "other", amount: 400000 });
+  eq(t12.taxBase, 400000, "증여세: 타인 과세표준 40만 원");
+  eq(t12.totalTax, 0, "증여세: 50만 원 미만 과세최저한");
+  eq(t12.exempt, true, "증여세: 과세최저한 미만 표시");
+
+  var t13 = gt.compute({ relation: "parent", amount: 100000000, filing: false });
+  eq(t13.filingCredit, 0, "증여세: 신고공제 미적용");
+  eq(t13.totalTax, 5000000, "증여세: 신고공제 없으면 500만 원");
+
+  var t14 = gt.compute({ relation: "child", amount: 2500000000 });
+  near(t14.rate, 0.40, 1e-9, "증여세: 10억 초과 40% 구간");
+  eq(t14.calculatedTax, 820000000, "증여세: 25억 산출세액 8억 2천만 원");
+  eq(t14.surcharge, 0, "증여세: 자녀에게 받으면 할증 없음");
+
+  var t15 = gt.compute({});
+  eq(t15.valid, false, "증여세: 빈 입력 미계산");
+  eq(t15.totalTax, 0, "증여세: 빈 입력 0원");
+  notNaN(t15, "증여세 빈 입력");
+
+  for (var gi = 0; gi < t1.table.length; gi++) {
+    near(t1.table[gi].amount, [50000000, 100000000, 300000000, 500000000, 1000000000][gi], 1e-9, "증여세: 비교표 " + (gi + 1) + "행 금액");
+  }
+
   return JSON.stringify({ total: passed + failures.length, passed: passed, failures: failures });
 })();

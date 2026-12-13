@@ -1,6 +1,6 @@
 # 계산키트 (GyesanKit)
 
-생활·금융·부동산·주식 계산기를 한곳에 모은 **정적 멀티페이지 사이트**입니다.
+생활·금융·부동산·주식 계산기 **10종**과 심층 가이드 **16편**, 모두 **32개 페이지**로 구성한 **정적 멀티페이지 사이트**입니다.
 빌드 도구 없이 HTML/CSS/JS만으로 동작하며, Cloudflare Pages · Vercel · GitHub Pages · Netlify 어디에나 그대로 올릴 수 있습니다.
 
 ---
@@ -23,9 +23,11 @@ asas907595-jpg.github.io/
 │   ├── stock-averaging.html          주식 물타기(평단가) & 목표 수익률 계산기
 │   ├── salary-net.html               연봉 실수령액 계산기
 │   ├── severance-pay.html            퇴직금 계산기
-│   └── subscription-score.html       청약가점 계산기
+│   ├── subscription-score.html       청약가점 계산기
+│   ├── jeonse-monthly-rent.html      전월세 전환율·적정 월세 계산기
+│   └── gift-tax.html                 증여세 계산기
 ├── guides/
-│   ├── index.html                    가이드 허브 (10편)
+│   ├── index.html                    가이드 허브 (16편)
 │   ├── capital-gains-tax-2026.html   1세대 1주택 비과세와 일시적 2주택
 │   ├── loan-repayment-comparison.html 상환방식별 총이자 비교
 │   ├── severance-and-irp-tax.html    퇴직금과 IRP 세금
@@ -35,7 +37,13 @@ asas907595-jpg.github.io/
 │   ├── acquisition-tax-exemption-2026.html 생애최초 취득세 감면
 │   ├── brokerage-fee-negotiation-guide.html 중개보수 상한요율과 협의
 │   ├── stock-averaging-and-tax-2026.html 물타기 손익분기와 거래세
-│   └── year-end-tax-settlement-2026.html 연말정산 환급 구조
+│   ├── year-end-tax-settlement-2026.html 연말정산 환급 구조
+│   ├── jeonse-vs-monthly-rent-2026.html 전월세 전환율과 보증금·월세 유불리
+│   ├── gift-tax-exemption-2026.html  증여세 면제한도와 혼인·출산 공제
+│   ├── comprehensive-real-estate-tax-2026.html 종합부동산세 기준
+│   ├── youth-housing-dream-loan-2026.html 청년주택드림 통장과 대출
+│   ├── isa-account-tax-benefit-2026.html ISA 계좌 절세 구조
+│   └── housing-lease-report-2026.html 전월세 신고제
 ├── css/
 │   └── style.css                     공통 스타일 (모바일 우선 반응형)
 ├── js/
@@ -44,12 +52,19 @@ asas907595-jpg.github.io/
 │   ├── calc-brokerage.js             중개보수 계산 로직 (CalcBrokerage.compute)
 │   ├── calc-loan.js                  대출 계산 로직 (CalcLoan.compute)
 │   ├── calc-stock.js                 평단가 계산 로직 (CalcStock.compute)
-│   └── calc-salary.js                실수령액 계산 로직 (CalcSalary.compute)
+│   ├── calc-salary.js                실수령액 계산 로직 (CalcSalary.compute)
+│   ├── calc-severance.js             퇴직금 계산 로직 (CalcSeverance.compute)
+│   ├── calc-subscription.js          청약가점 계산 로직 (CalcSubscription.compute)
+│   ├── calc-acquisition.js           취득세 계산 로직 (CalcAcquisition.compute)
+│   ├── calc-jeonse.js                전월세 전환율 계산 로직 (CalcJeonse.compute)
+│   └── calc-gift.js                  증여세 계산 로직 (CalcGift.compute)
 ├── assets/
 │   └── favicon.svg
 ├── scripts/
 │   ├── verify_site.py                구조·링크·메타·계산 로직 검증 스크립트
-│   └── test_calculators.js           계산 로직 단위 테스트 (dukpy/JS 엔진에서 실행)
+│   ├── test_calculators.js           계산 로직 단위 테스트 (dukpy/JS 엔진에서 실행)
+│   ├── test_dom.js                   화면 배선(DOM) 테스트
+│   └── dom_stub.js                   DOM 테스트용 최소 스텁
 ├── sitemap.xml
 ├── robots.txt
 ├── ads.txt                           AdSense 게시자 ID 자리 (주석 처리)
@@ -185,8 +200,20 @@ grep -rl "asas907595-jpg.github.io" . --exclude-dir=.git | xargs sed -i 's/asas9
 - 새 평단 = (기존 수량×평단 + 추가 수량×가격) ÷ 총 수량.
 - 손익분기 = 새 평단 ÷ (1 − 매도 비용률). 목표 수익률은 비용 차감 후 실현 기준.
 
+### 전월세 전환율 (`calc-jeonse.js`)
+- 법정 상한 = min(연 10%, 한국은행 기준금리 + 연 2%p). 2026-11-26 기준금리 3.25% → 5.25%.
+- 전세 → 월세: (전세보증금 − 남기는 보증금) × 전환율 ÷ 12.
+- 월세 → 전세: 월세 × 12 ÷ 전환율 (이 방향은 법정 상한 없음).
+- 기준금리·전환율을 입력하면 상한 초과 여부를 판정하고 전환율별 금액표를 만듭니다.
+
+### 증여세 (`calc-gift.js`)
+- 증여재산공제 10년 누계: 배우자 6억, 직계존속 5천만(미성년 2천만), 직계비속 5천만, 기타친족 1천만.
+- 혼인·출산 공제 1억 별도(직계존속에게서 받을 때), 10년 합산은 1천만 원 이상일 때.
+- 세율 10~50% + 누진공제, 과세최저한 50만 원, 세대생략 할증 30%(미성년 20억 초과 40%).
+- 신고세액공제 3%(산출세액+할증), 합산 시 기납부세액 공제.
+
 ### 요율이 바뀌면
-국민연금·건강보험 요율은 매년 1월, 중개보수·양도세는 법령 개정 시 바뀝니다.
+국민연금·건강보험 요율은 매년 1월, 중개보수·양도세·증여세는 법령 개정 시, 전월세 전환율 상한은 한국은행 기준금리 결정 시 바뀝니다.
 `js/calc-*.js` 상단의 상수와 각 페이지의 요율표·기준일을 함께 수정한 뒤, 아래 테스트를 다시 실행하세요.
 
 ---
@@ -207,7 +234,8 @@ python3 scripts/verify_site.py --run-js
 - 모든 내부 링크·이미지·스크립트 경로가 실제 파일로 연결되는지
 - 중복 id, JS가 참조하는 id가 HTML에 존재하는지
 - JSON-LD 파싱
-- 계산 로직 기대값 대조(양도세·중개보수·대출·평단가·실수령액)
+- 계산 로직 기대값 대조(양도세·중개보수·대출·평단가·실수령액·퇴직금·청약가점·취득세·전월세 전환율·증여세)
+- 화면 배선(DOM) 테스트: 각 계산기 페이지의 요소 id와 render() 연결 확인
 - 빈 입력·0원·음수·매우 큰 값에서 NaN이 나오지 않는지
 
 ---

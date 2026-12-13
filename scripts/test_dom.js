@@ -338,5 +338,101 @@
     eqText("acq-effective", "0.70%", "취득세: 생애최초 실효세율 표시");
   }
 
+  if (PAGE_NAME === "jr") {
+    var jrForm = REG["jr-form"];
+    truthy(!!jrForm, "전월세: 폼 요소");
+
+    // 빈 상태
+    eqText("jr-total", "—", "전월세: 빈 입력 표시");
+    eqText("jr-badge", "입력 대기", "전월세: 빈 입력 배지");
+
+    REG["jr-base"].value = "3.25";
+    REG["jr-rate"].value = "5.25";
+    jrForm.fire("input");
+    eqText("jr-cap", "5.25% (기준금리 3.25% + 2%p)", "전월세: 법정 상한 표시");
+
+    REG["jr-mode"].value = "toMonthly";
+    REG["jr-deposit"].value = "500000000";
+    REG["jr-new-deposit"].value = "300000000";
+    REG["jr-base"].value = "3.25";
+    REG["jr-rate"].value = "5.25";
+    jrForm.fire("input");
+
+    eqText("jr-total", "875,000", "전월세: 적정 월세 표시");
+    eqText("jr-total-unit", "원 / 월", "전월세: 금액 단위 표시");
+    eqText("jr-switched", "200,000,000원", "전월세: 전환금액 표시");
+    eqText("jr-cap-monthly", "875,000원 / 월", "전월세: 상한 월세 표시");
+    eqText("jr-annual", "10,500,000원 (연)", "전월세: 연간 금액 표시");
+    eqText("jr-badge", "법정 상한 내", "전월세: 상한 이내 배지");
+    truthy(REG["jr-monthly-field"].hidden === true, "전월세: 월세 입력란 숨김(전세→월세)");
+    truthy(REG["jr-table-body"].children.length === 5, "전월세: 전환율별 표 5행 생성");
+    truthy(REG["jr-compare-body"].children.length === 2, "전월세: 상한 비교표 2행 생성");
+    truthy(REG["jr-note"].children.length > 0, "전월세: 안내 문구 생성");
+
+    // 상한 초과
+    REG["jr-rate"].value = "6";
+    jrForm.fire("change");
+    eqText("jr-total", "1,000,000", "전월세: 6% 적용 월세 표시");
+    eqText("jr-badge", "법정 상한 초과", "전월세: 상한 초과 배지");
+
+    // 월세 → 전세
+    REG["jr-mode"].value = "toJeonse";
+    REG["jr-rate"].value = "5.25";
+    REG["jr-monthly"].value = "800000";
+    jrForm.fire("change");
+    eqText("jr-total", "182,857,143", "전월세: 환산 보증금 표시");
+    eqText("jr-total-unit", "원 (환산 보증금)", "전월세: 환산 보증금 단위");
+    truthy(REG["jr-monthly-field"].hidden === false, "전월세: 월세 입력란 노출(월세→전세)");
+    eqText("jr-badge", "법정 상한 내", "전월세: 월세→전세 상한 이내");
+  }
+
+  if (PAGE_NAME === "gt") {
+    var gtForm = REG["gt-form"];
+    truthy(!!gtForm, "증여세: 폼 요소");
+
+    // 빈 상태
+    eqText("gt-total", "—", "증여세: 빈 입력 표시");
+    eqText("gt-badge", "입력 대기", "증여세: 빈 입력 배지");
+    eqText("gt-limit", "50,000,000원", "증여세: 공제 한도 표시(부모)");
+
+    REG["gt-relation"].value = "parent";
+    REG["gt-amount"].value = "100000000";
+    REG["gt-prior"].value = "";
+    REG["gt-prior-tax"].value = "";
+    REG["gt-minor"].checked = false;
+    REG["gt-marriage"].checked = false;
+    REG["gt-filing"].checked = true;
+    gtForm.fire("input");
+
+    eqText("gt-total", "4,850,000", "증여세: 납부세액 표시");
+    eqText("gt-deduction", "50,000,000원", "증여세: 공제액 표시");
+    eqText("gt-tax-base", "50,000,000원", "증여세: 과세표준 표시");
+    eqText("gt-rate", "10% (누진공제 0원)", "증여세: 세율·누진공제 표시");
+    eqText("gt-calc-tax", "5,000,000원", "증여세: 산출세액 표시");
+    eqText("gt-credit", "150,000원", "증여세: 신고공제 표시");
+    eqText("gt-effective", "4.85%", "증여세: 실효세율 표시");
+    eqText("gt-badge", "과세 대상", "증여세: 과세 대상 배지");
+    truthy(REG["gt-steps-body"].children.length === 9, "증여세: 계산 과정 9행 생성");
+    truthy(REG["gt-compare-body"].children.length === 5, "증여세: 구간별 비교 5행 생성");
+
+    // 혼인 공제
+    REG["gt-amount"].value = "150000000";
+    REG["gt-marriage"].checked = true;
+    gtForm.fire("change");
+    eqText("gt-total", "0", "증여세: 혼인공제 세액 0원 표시");
+    eqText("gt-badge", "공제 한도 이내", "증여세: 공제 한도 이내 배지");
+    eqText("gt-limit", "50,000,000원 + 혼인·출산 1억", "증여세: 공제 한도에 혼인공제 표시");
+
+    // 세대생략 할증
+    REG["gt-relation"].value = "grandparent";
+    REG["gt-marriage"].checked = false;
+    REG["gt-minor"].checked = true;
+    REG["gt-amount"].value = "500000000";
+    gtForm.fire("change");
+    eqText("gt-total", "108,446,000", "증여세: 세대생략 총세액 표시");
+    eqText("gt-surcharge", "25,800,000원 (30%)", "증여세: 할증 표시");
+    eqText("gt-badge", "세대생략 할증", "증여세: 세대생략 배지");
+  }
+
   return JSON.stringify({ page: PAGE_NAME, total: passed + failures.length, passed: passed, failures: failures });
 })();
