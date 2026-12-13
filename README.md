@@ -140,7 +140,7 @@ grep -rl "asas907595-jpg.github.io" . --exclude-dir=.git | xargs sed -i 's/asas9
 | canonical, og:url | 모든 HTML의 `<head>` |
 | sitemap.xml의 `<loc>` | `sitemap.xml` |
 | robots.txt의 `Sitemap:` | `robots.txt` |
-| 문의 이메일 (현재 `asas907593@gmail.com`) | HTML 전체, about/contact/privacy, footer |
+| 문의 이메일 (현재 `asas907595@gmail.com`) | HTML 전체, about/contact/privacy, footer |
 
 - **문의 이메일**은 실제로 수신 가능한 주소로 바꿔야 합니다. AdSense 심사에서 연락 수단이 확인됩니다.
 - 도메인 없이 `*.pages.dev` 주소만 쓸 경우 canonical을 해당 주소로 바꾸거나, 중복 색인 방지를 위해 canonical 태그를 제거하세요.

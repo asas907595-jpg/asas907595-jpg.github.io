@@ -123,11 +123,11 @@ REQUIRED_ASSETS = [
 ]
 
 PREFERRED_TEXT = [
-    "asas907593@gmail.com",
+    "asas907595@gmail.com",
 ]
 
 # 실제 문의 메일이 아닌 주소(과거 오기) — 한 곳이라도 남으면 실패
-BAD_EMAIL = "asas907595@gmail.com"
+BAD_EMAIL = "asas907593@gmail.com"
 OG_IMAGE_URL = BASE_URL + "/og-image.png"
 # 빈 광고 자리 표시 문구 — 애드센스 스크립트는 유지하고 이 UI만 제거
 AD_PLACEHOLDER = "Advertisement · 광고 영역"
